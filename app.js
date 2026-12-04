@@ -4,6 +4,44 @@ const $=id=>document.getElementById(id);
 const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_');
 const db = configured ? createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 let user=null,adminType='games',games=[],codes=[],guides=[],vehicles=[],tips=[],favorites=[],activeCodeCategory='all',showOnlyFavorites=false;
+const localGtaVCodes = [
+{id:'local-gta5-01',game_id:'local-gta5',title:"Invincibilitate (5 minute)",code:"PAINKILLER",effect:"Devii invincibil timp de 5 minute.",platform:'PC'},
+{id:'local-gta5-02',game_id:'local-gta5',title:"Viață și armură",code:"TURTLE",effect:"Reface sănătatea și armura la maximum.",platform:'PC'},
+{id:'local-gta5-03',game_id:'local-gta5',title:"Crește nivelul de urmărire",code:"FUGITIVE",effect:"Adaugă un nivel de urmărire al poliției.",platform:'PC'},
+{id:'local-gta5-04',game_id:'local-gta5',title:"Scade nivelul de urmărire",code:"LAWYERUP",effect:"Reduce nivelul de urmărire al poliției.",platform:'PC'},
+{id:'local-gta5-05',game_id:'local-gta5',title:"Reîncarcă abilitatea specială",code:"POWERUP",effect:"Reîncarcă abilitatea specială a personajului.",platform:'PC'},
+{id:'local-gta5-06',game_id:'local-gta5',title:"Toate armele",code:"TOOLUP",effect:"Primești arme și muniție.",platform:'PC'},
+{id:'local-gta5-07',game_id:'local-gta5',title:"Muniție explozivă",code:"HIGHEX",effect:"Gloanțele provoacă explozii.",platform:'PC'},
+{id:'local-gta5-08',game_id:'local-gta5',title:"Gloanțe incendiare",code:"INCENDIARY",effect:"Gloanțele aprind țintele.",platform:'PC'},
+{id:'local-gta5-09',game_id:'local-gta5',title:"Lovituri corp la corp explozive",code:"HOTHANDS",effect:"Loviturile corp la corp provoacă explozii.",platform:'PC'},
+{id:'local-gta5-10',game_id:'local-gta5',title:"Alergare rapidă",code:"CATCHME",effect:"Alergi mai repede.",platform:'PC'},
+{id:'local-gta5-11',game_id:'local-gta5',title:"Înot rapid",code:"GOTGILLS",effect:"Înoți mai repede.",platform:'PC'},
+{id:'local-gta5-12',game_id:'local-gta5',title:"Săritură foarte înaltă",code:"HOPTOIT",effect:"Poți sări mult mai sus.",platform:'PC'},
+{id:'local-gta5-13',game_id:'local-gta5',title:"Parașută",code:"SKYDIVE",effect:"Primești o parașută.",platform:'PC'},
+{id:'local-gta5-14',game_id:'local-gta5',title:"Skyfall",code:"SKYFALL",effect:"Te aruncă în cădere liberă de la înălțime.",platform:'PC'},
+{id:'local-gta5-15',game_id:'local-gta5',title:"Mod beat",code:"LIQUOR",effect:"Activează efectul de ebrietate.",platform:'PC'},
+{id:'local-gta5-16',game_id:'local-gta5',title:"Slow motion",code:"SLOWMO",effect:"Încetinește timpul; repetă pentru intensitate.",platform:'PC'},
+{id:'local-gta5-17',game_id:'local-gta5',title:"Țintire în slow motion",code:"DEADEYE",effect:"Încetinește țintirea.",platform:'PC'},
+{id:'local-gta5-18',game_id:'local-gta5',title:"Gravitație lunară",code:"FLOATER",effect:"Reduce gravitația.",platform:'PC'},
+{id:'local-gta5-19',game_id:'local-gta5',title:"Mașini alunecoase",code:"SNOWDAY",effect:"Vehiculele pierd aderența.",platform:'PC'},
+{id:'local-gta5-20',game_id:'local-gta5',title:"Schimbă vremea",code:"MAKEITRAIN",effect:"Schimbă tipul vremii.",platform:'PC'},
+{id:'local-gta5-21',game_id:'local-gta5',title:"Spawn BMX",code:"BANDIT",effect:"Apare o bicicletă BMX.",platform:'PC'},
+{id:'local-gta5-22',game_id:'local-gta5',title:"Spawn Buzzard",code:"BUZZOFF",effect:"Apare elicopterul Buzzard.",platform:'PC'},
+{id:'local-gta5-23',game_id:'local-gta5',title:"Spawn Caddy",code:"HOLEIN1",effect:"Apare mașinuța de golf Caddy.",platform:'PC'},
+{id:'local-gta5-24',game_id:'local-gta5',title:"Spawn Comet",code:"COMET",effect:"Apare mașina sport Comet.",platform:'PC'},
+{id:'local-gta5-25',game_id:'local-gta5',title:"Spawn Duster",code:"FLYSPRAY",effect:"Apare avionul Duster.",platform:'PC'},
+{id:'local-gta5-26',game_id:'local-gta5',title:"Spawn Limo",code:"VINEWOOD",effect:"Apare o limuzină.",platform:'PC'},
+{id:'local-gta5-27',game_id:'local-gta5',title:"Spawn PCJ-600",code:"ROCKET",effect:"Apare motocicleta PCJ-600.",platform:'PC'},
+{id:'local-gta5-28',game_id:'local-gta5',title:"Spawn Rapid GT",code:"RAPIDGT",effect:"Apare mașina Rapid GT.",platform:'PC'},
+{id:'local-gta5-29',game_id:'local-gta5',title:"Spawn Sanchez",code:"OFFROAD",effect:"Apare motocicleta Sanchez.",platform:'PC'},
+{id:'local-gta5-30',game_id:'local-gta5',title:"Spawn Stunt Plane",code:"BARNSTORM",effect:"Apare avionul acrobatic Mallard.",platform:'PC'},
+{id:'local-gta5-31',game_id:'local-gta5',title:"Spawn Trashmaster",code:"TRASHED",effect:"Apare camionul de gunoi.",platform:'PC'},
+{id:'local-gta5-32',game_id:'local-gta5',title:"Spawn Dodo (telefon în joc)",code:"1-999-398-4628",effect:"Apare hidroavionul Dodo; necesită deblocare. Introdu numărul în telefonul personajului.",platform:'PC'},
+{id:'local-gta5-33',game_id:'local-gta5',title:"Spawn Duke O’Death (telefon în joc)",code:"1-999-332-8427",effect:"Apare Duke O’Death; necesită deblocare. Introdu numărul în telefonul personajului.",platform:'PC'},
+{id:'local-gta5-34',game_id:'local-gta5',title:"Spawn Kraken (telefon în joc)",code:"1-999-282-2537",effect:"Apare submarinul Kraken; necesită deblocare. Introdu numărul în telefonul personajului.",platform:'PC'},
+{id:'local-gta5-35',game_id:'local-gta5',title:"Director Mode (telefon în joc)",code:"1-999-578-25368",effect:"Deschide Director Mode prin telefonul personajului.",platform:'PC'},
+{id:'local-gta5-36',game_id:'local-gta5',title:"Black Cellphone (telefon în joc)",code:"1-999-367-3767",effect:"Activează efectul Black Cellphone prin telefonul personajului.",platform:'PC'}
+];
 const tables={games:'games',codes:'codes',guides:'guides',vehicles:'vehicles',tips:'tips'};
 const titles={games:'Jocuri',codes:'Coduri',guides:'Ghiduri',vehicles:'Vehicule',tips:'Sfaturi'};
 const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)};
@@ -16,7 +54,7 @@ function renderCodes(){let q=$('codeSearch').value.toLowerCase(),gid=$('gameFilt
 function fillGameFilter(){let val=$('gameFilter').value;$('gameFilter').innerHTML='<option value="">Toate jocurile</option>'+games.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join('');$('gameFilter').value=val}
 function renderFavorites(){$('favoritesList').innerHTML=favorites.length?favorites.map(id=>{let c=codes.find(x=>x.id==id);return c?`<article class="code-card"><div class="grow"><h3>${esc(c.title)}</h3><p>${esc(c.effect||'')}</p></div><span class="code-value">${esc(c.code)}</span></article>`:''}).join(''):'<p class="muted">Conectează-te și salvează coduri cu ☆ pentru a le vedea aici.</p>'}
 async function loadFavorites(){if(!user){favorites=[];renderFavorites();return}let {data}=await db.from('favorites').select('code_id').eq('user_id',user.id);favorites=(data||[]).map(x=>x.code_id);renderFavorites()}
-async function toggleFavorite(id){if(!user){toast('Conectează-te pentru favorite.');showView('account');return}if(favorites.includes(id)){await db.from('favorites').delete().eq('user_id',user.id).eq('code_id',id);favorites=favorites.filter(x=>x!=id)}else{let {error}=await db.from('favorites').insert({user_id:user.id,code_id:id});if(error)return toast(error.message);favorites.push(id)}renderFavorites();renderCodes();toast('Favorite actualizate.')}
+async function toggleFavorite(id){if(!db||!user){favorites.includes(id)?favorites=favorites.filter(x=>x!=id):favorites.push(id);renderFavorites();renderCodes();toast('Favorite actualizate local.');return}if(favorites.includes(id)){await db.from('favorites').delete().eq('user_id',user.id).eq('code_id',id);favorites=favorites.filter(x=>x!=id)}else{let {error}=await db.from('favorites').insert({user_id:user.id,code_id:id});if(error)return toast(error.message);favorites.push(id)}renderFavorites();renderCodes();toast('Favorite actualizate.')}
 function renderSimple(id,arr){$(id).innerHTML=arr.map(x=>`<article class="game-card"><h3>${esc(x.title)}</h3><p>${esc(x.description||x.content||'')}</p></article>`).join('')||'<p class="muted">Conținutul va apărea aici după ce administratorul îl adaugă.</p>'}
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$(''+name+'View').classList.remove('hidden');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('sidebar').classList.add('closed');window.scrollTo(0,0)}
 document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
@@ -83,7 +121,12 @@ const progressTimer = setInterval(() => {
 }, 110);
 async function boot(){
   if(!db){
-    toast('Configurează URL-ul și cheia publică Supabase în config.js.');
+    games=[{id:'local-gta5',title:'Grand Theft Auto V',release_year:'2013',description:'Coduri Story Mode pentru PC.'}];
+    codes=localGtaVCodes;
+    $('codeCount').textContent=codes.length;$('statGames').textContent=games.length;$('statCodes').textContent=codes.length;$('statGuides').textContent='0';
+    renderGames();renderCodes();renderFavorites();fillGameFilter();
+    $('accountStatus').textContent='Mod informativ: codurile GTA 5 sunt disponibile fără conectare.';
+    toast('Catalog local încărcat: 36 de coduri GTA 5.');
     return;
   }
   try {
