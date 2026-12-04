@@ -1,0 +1,9 @@
+{
+  "games": [
+    {"title": "Numele jocului", "release_year": "2026", "cover_url": "https://exemplu.ro/coperta.jpg", "description": "Descrierea jocului"}
+  ],
+  "codes": [],
+  "guides": [],
+  "vehicles": [],
+  "tips": []
+}

@@ -60,3 +60,13 @@ Dacă Web Clip-ul vechi deschide pagina 404, șterge scurtătura veche de pe ecr
 
 
 Catalogul Rockstar este separat de biblioteca GTA și include jocuri dezvoltate/co-dezvoltate de studiourile Rockstar; nu amestecă automat toate jocurile doar publicate de companie. Referințe: Rockstar Store – View All Games și lista istorică a jocurilor dezvoltate de studiourile Rockstar.
+
+## Upgrade administrare PRO (video, media și import ZIP)
+
+1. În Supabase → SQL Editor, rulează fișierul `supabase-admin-upgrade.sql` o singură dată. Acesta creează tabela `site_settings`, folosită pentru păstrarea adresei videoclipului principal.
+2. Autentifică-te în GTA HUB cu contul administrator `alexandrujoanta6@gmail.com`.
+3. Deschide Contul meu → Deschide panoul ADMIN → Media & video pentru a încărca un MP4 (maximum 50 MB) sau o imagine în bucket-ul `gta-media`.
+4. Pentru import ZIP, arhiva trebuie să includă `gta-hub.json` sau `data.json`, cu obiecte JSON și liste `games`, `codes`, `guides`, `vehicles`, `tips`. Un model se găsește în `gta-hub-import-template.json`.
+5. Fișierele imagine/video din arhivă sunt încărcate în Storage. Înregistrările de conținut se importă în tabelele corespunzătoare. Leagă manual URL-urile media în câmpurile de copertă/imagine, dacă arhiva nu conține deja URL-uri publice.
+
+Notă: importul ZIP adaugă înregistrări noi; nu șterge și nu suprascrie automat datele existente. Verifică arhiva înainte de import.
