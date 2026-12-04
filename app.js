@@ -266,4 +266,49 @@ finally {
   const remaining=Math.max(0,1700-(Date.now()-splashStarted));
   setTimeout(()=>$('splash').classList.add('hide'),remaining+250);
 }
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}));
+// PWA update flow: notify when a new worker is waiting, then activate on user action.
+if ('serviceWorker' in navigator) {
+  let waitingWorker = null;
+  let refreshing = false;
+  const notice = document.getElementById('pwaUpdateNotice');
+  const updateButton = document.getElementById('pwaUpdateNow');
+  const laterButton = document.getElementById('pwaUpdateLater');
+
+  function showUpdate(worker) {
+    waitingWorker = worker;
+    if (notice) notice.style.display = 'flex';
+  }
+  function watchInstalling(worker) {
+    if (!worker) return;
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'installed' && navigator.serviceWorker.controller) showUpdate(worker);
+    });
+  }
+
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', {scope: './'});
+      if (registration.waiting && navigator.serviceWorker.controller) showUpdate(registration.waiting);
+      if (registration.installing) watchInstalling(registration.installing);
+      registration.addEventListener('updatefound', () => watchInstalling(registration.installing));
+      // Ask the browser to check GitHub Pages for a newly published version.
+      registration.update().catch(() => {});
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') registration.update().catch(() => {});
+      });
+    } catch (error) {
+      console.warn('PWA update check failed:', error);
+    }
+  });
+
+  updateButton?.addEventListener('click', () => {
+    if (waitingWorker) waitingWorker.postMessage({type: 'SKIP_WAITING'});
+    else window.location.reload();
+  });
+  laterButton?.addEventListener('click', () => { if (notice) notice.style.display = 'none'; });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+}

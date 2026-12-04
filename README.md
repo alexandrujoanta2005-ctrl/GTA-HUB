@@ -70,3 +70,8 @@ Catalogul Rockstar este separat de biblioteca GTA și include jocuri dezvoltate/
 5. Fișierele imagine/video din arhivă sunt încărcate în Storage. Înregistrările de conținut se importă în tabelele corespunzătoare. Leagă manual URL-urile media în câmpurile de copertă/imagine, dacă arhiva nu conține deja URL-uri publice.
 
 Notă: importul ZIP adaugă înregistrări noi; nu șterge și nu suprascrie automat datele existente. Verifică arhiva înainte de import.
+
+
+## Actualizări automate PWA
+Service Worker-ul verifică o versiune nouă când aplicația este deschisă și când revine în prim-plan. Dacă există o versiune nouă, afișează butonul „Actualizează”. La apăsare, activează noul Service Worker și reîncarcă pagina. Nu este necesară dezinstalarea pictogramei PWA.
+După fiecare publicare, înlocuiește fișierele din repository cu cele din arhiva nouă. Pe iPhone, comportamentul actualizărilor poate depinde de iOS și de modul în care este instalată aplicația web.
