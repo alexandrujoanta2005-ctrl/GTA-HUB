@@ -44,3 +44,9 @@ După `supabase-schema.sql`, rulează și `supabase-seed-codes.sql`. Acesta adau
 - Interfața este adaptată pentru telefon.
 - GTA Online nu acceptă aceste cheat codes; sunt destinate modurilor single-player / Story Mode.
 - Catalogul este o selecție inițială utilă, nu pretinde că include absolut fiecare cod din fiecare ediție, port și extensie GTA. Codurile diferă uneori între ediții.
+
+
+## Extensie catalog (telefon + coduri clasice)
+După `supabase-schema.sql` și `supabase-seed-codes.sql`, rulează `supabase-seed-codes-extra.sql`.
+Această extensie completează GTA IV, The Lost and Damned și The Ballad of Gay Tony cu numerele de telefon, adaugă numere/vehicule GTA V și extinde listele PC San Andreas, Vice City și GTA III. Inserarea suplimentară evită dublurile.
+Referințe de verificare: GTADex (catalog multi-joc), GTA Map (GTA V), ToGame (GTA V și GTA IV/DLC), Six Stars Wanted (jocuri clasice).
