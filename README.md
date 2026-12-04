@@ -50,3 +50,13 @@ După `supabase-schema.sql`, rulează și `supabase-seed-codes.sql`. Acesta adau
 După `supabase-schema.sql` și `supabase-seed-codes.sql`, rulează `supabase-seed-codes-extra.sql`.
 Această extensie completează GTA IV, The Lost and Damned și The Ballad of Gay Tony cu numerele de telefon, adaugă numere/vehicule GTA V și extinde listele PC San Andreas, Vice City și GTA III. Inserarea suplimentară evită dublurile.
 Referințe de verificare: GTADex (catalog multi-joc), GTA Map (GTA V), ToGame (GTA V și GTA IV/DLC), Six Stars Wanted (jocuri clasice).
+
+
+## GitHub Pages și Web Clip (iPhone)
+Pentru un repository numit `GTA-HUB`, GitHub Pages trebuie publicat din repository-ul corect și adresa proiectului este de forma `https://UTILIZATOR.github.io/GTA-HUB/` (nu domeniul rădăcină fără `/GTA-HUB/`).
+În GitHub: **Settings → Pages**, selectează sursa de publicare corectă (de exemplu `Deploy from a branch`, branch `main`, folder `/ (root)`) și salvează. Așteaptă finalizarea publicării.
+Butonul de generare Web Clip folosește acum calea proiectului curent, inclusiv `/GTA-HUB/`, nu domeniul rădăcină.
+Dacă Web Clip-ul vechi deschide pagina 404, șterge scurtătura veche de pe ecranul principal și generează/instalează din nou profilul după ce GitHub Pages afișează site-ul.
+
+
+Catalogul Rockstar este separat de biblioteca GTA și include jocuri dezvoltate/co-dezvoltate de studiourile Rockstar; nu amestecă automat toate jocurile doar publicate de companie. Referințe: Rockstar Store – View All Games și lista istorică a jocurilor dezvoltate de studiourile Rockstar.

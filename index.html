@@ -15,6 +15,7 @@
  <div class="side-label">EXPLORARE</div>
  <button class="nav-item active" data-view="home">▦ <span>Panou principal</span></button>
  <button class="nav-item" data-view="games">🎮 <span>Jocuri GTA</span></button>
+ <button class="nav-item" data-view="rockstar">★ <span>Rockstar Games</span></button>
  <button class="nav-item" data-view="codes">›_ <span>Toate codurile</span><em id="codeCount">0</em></button>
  <button class="nav-item" data-view="favorites">☆ <span>Favoritele mele</span></button>
  <div class="side-label">GHIDUL TĂU</div>
@@ -33,7 +34,28 @@
   <div class="feature-card"><div class="feature-art"><b>GTA</b><small>SELECTEAZĂ JOCUL · 1997–2026</small><h2>TOATE LUMILE GTA. UN SINGUR LOC.</h2><p>Alege jocul, descoperă ghiduri, coduri și comenzile preferate.</p></div></div>
   <div class="quick-stats"><div><b id="statGames">0</b><span>Jocuri</span></div><div><b id="statCodes">0</b><span>Coduri</span></div><div><b id="statGuides">0</b><span>Ghiduri</span></div></div>
  </section>
- <section id="gamesView" class="view hidden"><div class="page-head"><div class="eyebrow">BIBLIOTECA COMPLETĂ</div><h1>JOCURI <span>GTA</span></h1><p>Alege un titlu pentru a vedea codurile și ghidurile disponibile.</p></div><div id="gamesGrid" class="cards"></div></section>
+ <section id="gamesView" class="view hidden">
+  <div class="page-head"><div class="eyebrow">BIBLIOTECA COMPLETĂ</div><h1>TOATE JOCURILE <span>GTA</span></h1><p>Explorează seria Grand Theft Auto. Selectează un titlu pentru detalii, platforme, fotografii și ghiduri.</p></div>
+  <div class="games-toolbar"><input id="gamesSearch" placeholder="⌕  Caută GTA, Vice City, 2004, PlayStation..."><span id="gamesCountLabel">Catalog GTA</span></div>
+  <div id="gamesGrid" class="cards gta-games-grid"></div>
+ </section>
+ <section id="rockstarView" class="view hidden">
+  <div class="page-head"><div class="eyebrow">ROCKSTAR GAMES · GAME LIBRARY</div><h1>ROCKSTAR <span>GAMES</span></h1><p>Jocuri dezvoltate de studiourile Rockstar, de la clasicele serii până la cele mai noi lansări.</p></div>
+  <div class="games-toolbar"><input id="rockstarSearch" placeholder="⌕  Caută un joc Rockstar..."><span id="rockstarCountLabel">Catalog Rockstar</span></div>
+  <div id="rockstarGrid" class="cards gta-games-grid"></div>
+  <p class="rockstar-note">Catalogul include jocuri dezvoltate sau co-dezvoltate de studiourile Rockstar. Unele ediții remasterizate și relansări nu sunt listate separat.</p>
+ </section>
+ <section id="gameDetailView" class="view hidden">
+  <button id="backToGames" class="secondary-btn">← Înapoi la jocuri</button>
+  <div class="page-head game-detail-head"><div class="eyebrow" id="detailEyebrow">GRAND THEFT AUTO</div><h1 id="detailTitle">GRAND THEFT AUTO V</h1><p id="detailDescription">Coduri, platforme și ghiduri.</p></div>
+  <div id="detailPlatforms" class="detail-platforms"></div>
+  <div class="mode-switch"><button id="storyModeTab" class="active">▣ Story Mode</button><button id="onlineModeTab">◎ GTA Online <span>URMEAZĂ</span></button></div>
+  <div id="detailStoryContent">
+   <div class="detail-codes-heading"><h2>▯ Cheat code și telefon</h2><p>Chat code: pe PC apasă tasta ~ și scrie codul. Telefon: deschide telefonul din joc și formează numărul (toate platformele). Apasă pe un cod ca să-l copiezi.</p></div>
+   <div id="detailCodesList" class="detail-codes-list"></div>
+  </div>
+  <div id="detailOnlineContent" class="info-panel hidden"><h3>GTA Online</h3><p>Cheat code-urile clasice nu funcționează în GTA Online. Aici vor fi afișate ghiduri și informații pentru modul Online.</p></div>
+ </section>
  <section id="codesView" class="view hidden">
   <div class="page-head codes-head"><div class="eyebrow">GTA HUB · BIBLIOTECA DE CHEAT CODES</div><h1>TOATE CODURILE <span>GTA 5</span></h1><p>Baza de coduri pentru PC, PlayStation și Xbox.</p></div>
   <div class="codes-warning"><b>⚠</b><span><strong>Doar în Story Mode.</strong> Codurile nu funcționează în GTA Online și pot dezactiva realizările / trofeele pentru sesiunea curentă. Salvează înainte să le folosești. <strong>Nu există un cod oficial pentru bani nelimitați.</strong></span></div>

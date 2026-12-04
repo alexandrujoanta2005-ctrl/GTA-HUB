@@ -42,6 +42,34 @@ const localGtaVCodes = [
 {id:'local-gta5-35',game_id:'local-gta5',title:"Director Mode (telefon în joc)",code:"1-999-578-25368",effect:"Deschide Director Mode prin telefonul personajului.",platform:'PC'},
 {id:'local-gta5-36',game_id:'local-gta5',title:"Black Cellphone (telefon în joc)",code:"1-999-367-3767",effect:"Activează efectul Black Cellphone prin telefonul personajului.",platform:'PC'}
 ];
+const rockstarGamesCatalog = [
+{title:"Grand Theft Auto",year:"1997",genre:"Grand Theft Auto",platforms:""},
+{title:"Grand Theft Auto 2",year:"1999",genre:"Grand Theft Auto",platforms:""},
+{title:"Wild Metal",year:"2000",genre:"Acțiune / vehicule",platforms:""},
+{title:"Grand Theft Auto III",year:"2001",genre:"Grand Theft Auto",platforms:""},
+{title:"Grand Theft Auto: Vice City",year:"2002",genre:"Grand Theft Auto",platforms:""},
+{title:"Midnight Club II",year:"2003",genre:"Curse",platforms:""},
+{title:"Manhunt",year:"2003",genre:"Acțiune / stealth",platforms:""},
+{title:"Red Dead Revolver",year:"2004",genre:"Western",platforms:""},
+{title:"Grand Theft Auto: San Andreas",year:"2004",genre:"Grand Theft Auto",platforms:""},
+{title:"Midnight Club 3: DUB Edition",year:"2005",genre:"Curse",platforms:""},
+{title:"The Warriors",year:"2005",genre:"Acțiune",platforms:""},
+{title:"Grand Theft Auto: Liberty City Stories",year:"2005",genre:"Grand Theft Auto",platforms:""},
+{title:"Rockstar Games Presents Table Tennis",year:"2006",genre:"Sport",platforms:""},
+{title:"Bully",year:"2006",genre:"Acțiune / aventură",platforms:""},
+{title:"Grand Theft Auto: Vice City Stories",year:"2006",genre:"Grand Theft Auto",platforms:""},
+{title:"Manhunt 2",year:"2007",genre:"Acțiune / stealth",platforms:""},
+{title:"Grand Theft Auto IV",year:"2008",genre:"Grand Theft Auto",platforms:""},
+{title:"Midnight Club: Los Angeles",year:"2008",genre:"Curse",platforms:""},
+{title:"Grand Theft Auto: Chinatown Wars",year:"2009",genre:"Grand Theft Auto",platforms:""},
+{title:"Beaterator",year:"2009",genre:"Muzică",platforms:""},
+{title:"Red Dead Redemption",year:"2010",genre:"Western",platforms:""},
+{title:"L.A. Noire",year:"2011",genre:"Investigație / aventură",platforms:""},
+{title:"Max Payne 3",year:"2012",genre:"Acțiune",platforms:""},
+{title:"Grand Theft Auto V",year:"2013",genre:"Grand Theft Auto",platforms:""},
+{title:"Red Dead Redemption 2",year:"2018",genre:"Western",platforms:""},
+{title:"Grand Theft Auto VI",year:"2026",genre:"Grand Theft Auto",platforms:"Lansat pentru PlayStation 5 și Xbox Series X|S"}
+];
 const tables={games:'games',codes:'codes',guides:'guides',vehicles:'vehicles',tips:'tips'};
 const titles={games:'Jocuri',codes:'Coduri',guides:'Ghiduri',vehicles:'Vehicule',tips:'Sfaturi'};
 const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)};
@@ -66,10 +94,71 @@ async function loadAll(){
  codes=codes.filter(c=>!(String(c.game_id)===String(gtaGameId)&&c.platform==='PC') && !(c.platform==='PC'&&localCodes.includes(c.code)));
  codes=[...codes,...localRows];
  $('codeCount').textContent=codes.length;$('statGames').textContent=games.length;$('statCodes').textContent=codes.length;$('statGuides').textContent=guides.length;
- renderGames();renderCodes();renderFavorites();renderSimple('vehiclesList',vehicles);renderSimple('tipsList',tips);fillGameFilter();
+ renderGames();renderRockstarGames();renderCodes();renderFavorites();renderSimple('vehiclesList',vehicles);renderSimple('tipsList',tips);fillGameFilter();
  if(isAdmin())renderAdminRows();
 }
-function renderGames(){ $('gamesGrid').innerHTML=games.map(g=>`<article class="game-card">${g.cover_url?`<img src="${esc(g.cover_url)}" alt="">`:`<div class="cover-placeholder">${esc(g.title)}</div>`}<h3>${esc(g.title)}</h3><p>${esc(g.release_year||'')}</p><button class="secondary-btn" data-game="${esc(g.id)}">Vezi coduri</button></article>`).join('');document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{showView('codes');$('gameFilter').value=b.dataset.game;renderCodes()})}
+function renderGames(){
+ const q=($('gamesSearch')?.value||'').toLowerCase();
+ const rows=games.filter(g=>`${g.title} ${g.release_year||''} ${g.description||''}`.toLowerCase().includes(q));
+ $('gamesCountLabel').textContent=`${rows.length} titluri și ediții`;
+ $('gamesGrid').innerHTML=rows.map(g=>`<article class="game-card gta-game-tile"><div class="gta-game-art gta-art-gta"><span>${esc(g.release_year||'GTA')}</span><b>${esc(g.title.replace(/^Grand Theft Auto:?\s*/i,'GTA '))}</b></div><div class="gta-game-info"><small>GRAND THEFT AUTO</small><h3>${esc(g.title)}</h3><p>${esc(g.description||'Explorează jocul, platformele și ghidurile disponibile.')}</p><div class="gta-game-bottom"><span>${esc(g.release_year||'')}</span><button class="game-open" data-game="${esc(g.id)}">Vezi detalii <b>→</b></button></div></div></article>`).join('')||'<p class="muted">Nu am găsit jocuri pentru căutarea ta.</p>';
+ document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openGameDetail(b.dataset.game));
+}
+let selectedDetailGame=null, detailMode='story';
+const gtaVPhoneByCode={
+ PAINKILLER:'1-999-724-654-5537',TURTLE:'1-999-887-853',TOOLUP:'1-999-866-587',
+ LAWYERUP:'1-999-529-93787',FUGITIVE:'1-999-3844-8483',POWERUP:'1-999-769-3787',
+ CATCHME:'1-999-228-2463',GOTGILLS:'1-999-468-44557',HOPTOIT:'1-999-467-8648',
+ SKYDIVE:'1-999-759-3483',SKYFALL:'1-999-759-3255',DEADEYE:'1-999-332-3393',
+ SLOWMO:'1-999-756-966',LIQUOR:'1-999-547-861',HIGHEX:'1-999-444-439',
+ INCENDIARY:'1-999-462-363-4279',HOTHANDS:'1-999-4684-2637',FLOATER:'1-999-356-2837',
+ SNOWDAY:'1-999-766-9329',MAKEITRAIN:'1-999-625-348-7246',BANDIT:'1-999-226-348',
+ BUZZOFF:'1-999-289-9633',HOLEIN1:'1-999-4653-461',COMET:'1-999-266-38',
+ FLYSPRAY:'1-999-359-77729',VINEWOOD:'1-999-846-39663',ROCKET:'1-999-762-538',
+ RAPIDGT:'1-999-727-4348',OFFROAD:'1-999-633-7623',BARNSTORM:'1-999-227-678-676',
+ TRASHED:'1-999-872-7433'
+};
+function openGameDetail(id){
+ selectedDetailGame=games.find(g=>String(g.id)===String(id))||games.find(g=>g.id==='local-gta5');
+ if(!selectedDetailGame)return;
+ const title=selectedDetailGame.title||'Joc GTA';
+ $('detailTitle').textContent=title.toUpperCase();
+ $('detailEyebrow').textContent=title.toUpperCase();
+ $('detailDescription').textContent=selectedDetailGame.description||'Selectează modul și copiază codurile disponibile pentru acest joc.';
+ const platforms=title.toLowerCase().includes('grand theft auto v')?['PC','PlayStation 5','PlayStation 4','Xbox Series X|S','Xbox One','Xbox 360']:['PC','PlayStation','Xbox'];
+ $('detailPlatforms').innerHTML=platforms.map(x=>`<span>${esc(x)}</span>`).join('');
+ detailMode='story';setDetailMode();
+ renderGameDetailCodes();
+ showView('gameDetail');
+}
+function setDetailMode(){
+ $('storyModeTab').classList.toggle('active',detailMode==='story');
+ $('onlineModeTab').classList.toggle('active',detailMode==='online');
+ $('detailStoryContent').classList.toggle('hidden',detailMode!=='story');
+ $('detailOnlineContent').classList.toggle('hidden',detailMode!=='online');
+}
+function renderGameDetailCodes(){
+ if(!selectedDetailGame)return;
+ const title=selectedDetailGame.title||'';
+ const isGtaV=/grand theft auto v/i.test(title);
+ let rows=codes.filter(c=>String(c.game_id)===String(selectedDetailGame.id));
+ if(isGtaV)rows=localGtaVCodes;
+ if(!rows.length){
+  $('detailCodesList').innerHTML='<div class="info-panel">Nu există încă cheat code-uri în catalog pentru acest joc.</div>';return;
+ }
+ $('detailCodesList').innerHTML=rows.map(c=>{
+  const phone=isGtaV?gtaVPhoneByCode[c.code]:(codes.find(x=>x.game_id===selectedDetailGame.id&&x.platform==='Telefon (în joc)'&&x.title===c.title)?.code||'');
+  const chat=c.code.match(/^1-999-/)?'':c.code;
+  return `<article class="detail-code-card"><h3>${esc(c.title)}</h3>${chat?`<button class="detail-code-row" data-copy-detail="${esc(chat)}"><span>⌨ CHAT CODE</span><b>${esc(chat)}</b><i>▢</i></button>`:''}${phone?`<button class="detail-code-row" data-copy-detail="${esc(phone)}"><span>▯ TELEFON</span><b>${esc(phone)}</b><i>▢</i></button>`:''}<p class="detail-effect">${esc(c.effect||'')}</p></article>`;
+ }).join('');
+ document.querySelectorAll('[data-copy-detail]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copyDetail);toast('Cod copiat!')}catch{toast('Nu s-a putut copia codul.')}});
+}
+function renderRockstarGames(){
+ const q=($('rockstarSearch')?.value||'').toLowerCase();
+ const rows=rockstarGamesCatalog.filter(g=>`${g.title} ${g.year} ${g.genre} ${g.platforms}`.toLowerCase().includes(q));
+ $('rockstarCountLabel').textContent=`${rows.length} jocuri în catalog`;
+ $('rockstarGrid').innerHTML=rows.map(g=>`<article class="game-card gta-game-tile"><div class="gta-game-art gta-art-rockstar"><span>${g.year}</span><b>${esc(g.title)}</b></div><div class="gta-game-info"><small>ROCKSTAR GAMES</small><h3>${esc(g.title)}</h3><p>${esc(g.genre)}${g.platforms?' · '+esc(g.platforms):''}</p><div class="gta-game-bottom"><span>${g.year}</span><span class="rockstar-mark">R★</span></div></div></article>`).join('');
+}
 function codeCategory(c){const t=`${c.title||''} ${c.effect||''}`.toLowerCase();if(/arm|muni|exploz|glon|weapon|ammo|pistol|rifle|shotgun/.test(t))return 'weapons';if(/via|armur|sănăt|invinc|health|armor/.test(t))return 'health';if(/poli|nivel de urmăr|wanted|stea|urmăr/.test(t))return 'wanted';if(/vehicul|mașin|masin|elicopter|avion|motocic|barc|spawn|comet|buzzard|rapid gt/.test(t))return 'vehicles';return 'world'}
 function renderCodes(){let q=$('codeSearch').value.toLowerCase(),gid=$('gameFilter').value,plat=$('platformFilter').value,rows=codes.filter(c=>(!gid||c.game_id==gid)&&(!plat||c.platform===plat)&&(!showOnlyFavorites||favorites.includes(c.id))&&(activeCodeCategory==='all'||codeCategory(c)===activeCodeCategory)&&(`${c.title} ${c.effect} ${c.code}`.toLowerCase().includes(q)));$('codesResultCount').textContent=`${rows.length} coduri disponibile · ${plat==='PlayStation'?'PS':plat==='Xbox'?'Xbox':plat||'Toate platformele'}`;$('codesList').innerHTML=rows.map(c=>`<article class="code-card gta-code-card"><div class="gta-card-top"><span class="gta-category-icon">${codeCategory(c)==='health'?'♡':codeCategory(c)==='weapons'?'⊕':codeCategory(c)==='vehicles'?'🚗':codeCategory(c)==='wanted'?'⬡':'✦'}</span><button class="star gta-fav" data-fav="${c.id}" title="Adaugă la favorite">${favorites.includes(c.id)?'♥':'☆'}</button></div><div class="grow"><h3>${esc(c.title)}</h3><p class="gta-effect">${esc(c.effect||'Cod disponibil pentru joc.')}</p><small class="gta-category-name">${codeCategory(c)==='health'?'Viață și armură':codeCategory(c)==='weapons'?'Arme și muniție':codeCategory(c)==='vehicles'?'Vehicule':codeCategory(c)==='wanted'?'Poliție':'Lume și abilități'}</small></div><div class="gta-code-box"><small>⌨ COD PENTRU ${esc((c.platform||'PC').toUpperCase())}</small><div><code>${esc(c.code)}</code><button class="copy-code" data-copy="${esc(c.code)}" aria-label="Copiază codul">▢</button></div></div><div class="gta-card-foot"><span>✓ Cod verificat</span><span>${esc(c.platform||'PC')}</span></div><details class="gta-details"><summary>Toate platformele și detalii</summary><p>${esc(c.effect||'')}</p><p>Platformă: ${esc(c.platform||'nespecificată')}</p></details></article>`).join('')||'<p class="muted">Nu există coduri pentru filtrele alese. Încearcă altă platformă sau categorie.</p>';document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.fav));document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast('Cod copiat!')}catch{toast('Selectează și copiază codul manual.')}})}
 function fillGameFilter(){let val=$('gameFilter').value;$('gameFilter').innerHTML='<option value="">Toate jocurile</option>'+games.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join('');$('gameFilter').value=val}
@@ -79,6 +168,10 @@ async function toggleFavorite(id){if(!db||!user){favorites.includes(id)?favorite
 function renderSimple(id,arr){$(id).innerHTML=arr.map(x=>`<article class="game-card"><h3>${esc(x.title)}</h3><p>${esc(x.description||x.content||'')}</p></article>`).join('')||'<p class="muted">Conținutul va apărea aici după ce administratorul îl adaugă.</p>'}
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$(''+name+'View').classList.remove('hidden');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('sidebar').classList.add('closed');window.scrollTo(0,0)}
 document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$('gamesSearch')?.addEventListener('input',renderGames);$('rockstarSearch')?.addEventListener('input',renderRockstarGames);
+$('backToGames')?.addEventListener('click',()=>showView('games'));
+$('storyModeTab')?.addEventListener('click',()=>{detailMode='story';setDetailMode()});
+$('onlineModeTab')?.addEventListener('click',()=>{detailMode='online';setDetailMode()});
 $('menuBtn').onclick=()=>$('sidebar').classList.toggle('closed');$('accountBtn').onclick=()=>showView('account');
 $('search')?.addEventListener('input',()=>{});$('codeSearch').oninput=renderCodes;$('gameFilter').onchange=renderCodes;$('platformFilter').onchange=renderCodes;
 document.querySelectorAll('#platformTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#platformTabs button').forEach(x=>x.classList.toggle('active',x===b));$('platformFilter').value=b.dataset.platform;renderCodes()});
@@ -117,7 +210,7 @@ $('webClipBtn').onclick=async()=>{
 <key>PayloadContent</key><array><dict>
 <key>FullScreen</key><true/><key>IsRemovable</key><true/><key>Precomposed</key><true/>
 <key>Icon</key><data>${iconBase64}</data><key>Label</key><string>GTA HUB</string>
-<key>URL</key><string>${escXml(location.origin+'/')}</string>
+<key>URL</key><string>${escXml((location.origin + location.pathname.replace(/[^/]*$/, '')))}</string>
 <key>PayloadType</key><string>com.apple.webClip.managed</string><key>PayloadVersion</key><integer>1</integer>
 <key>PayloadIdentifier</key><string>ro.gtahub.webclip</string><key>PayloadUUID</key><string>7B1E3C2A-5D4F-4A8B-9C6E-1F2A3B4C5D6E</string>
 <key>PayloadDisplayName</key><string>GTA HUB</string>

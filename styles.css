@@ -90,3 +90,61 @@
  .gta-code-card{padding:22px}.gta-card-top{margin-bottom:24px}.gta-category-icon{width:52px;height:52px}
  .gta-code-card h3{font-size:22px}.gta-code-box{padding:15px}.gta-code-box code{font-size:18px}
 }
+
+/* GTA / Rockstar game-library cards inspired by the supplied mobile reference */
+.games-toolbar{display:flex;align-items:center;gap:14px;margin:22px 0 18px;color:var(--muted);font-size:13px}
+.games-toolbar input{flex:1;min-width:0;background:#100f14;border:1px solid #302d35;color:#f5f5f7;border-radius:10px;padding:17px 20px;font:14px Inter}
+.gta-games-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.gta-game-tile{padding:0!important;overflow:hidden;border-radius:16px!important;background:#0d0c11!important;border:1px solid #302d35!important;transition:border-color .2s,transform .2s}
+.gta-game-tile:hover{border-color:var(--green)!important;transform:translateY(-2px)}
+.gta-game-art{height:250px;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,#7441a0,#20143c 55%,#09090e)}
+.gta-game-art:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0001,#0008)}
+.gta-game-art span,.gta-game-art b{position:relative;z-index:1}
+.gta-game-art span{align-self:flex-end;background:#08080be8;color:white;border-radius:7px;padding:8px 12px;font:600 13px ui-monospace,monospace}
+.gta-game-art b{font:900 clamp(24px,4vw,36px)/1.08 'Barlow Condensed';text-transform:uppercase;max-width:90%;color:#fff;text-shadow:0 3px 14px #0009}
+.gta-art-gta{background:linear-gradient(145deg,#263f85,#5835a2 60%,#11101c)}
+.gta-art-gta:after{content:'GTA';position:absolute;right:-8px;top:24px;color:#b1f51b55;font:900 100px 'Barlow Condensed';transform:rotate(-8deg)}
+.gta-art-rockstar{background:radial-gradient(ellipse at 50% 30%,#503070,#17111f 65%,#08080b)}
+.gta-art-rockstar:after{content:'R★';position:absolute;right:18px;top:20px;color:#a7f000;font:900 58px 'Barlow Condensed';opacity:.75}
+.gta-game-info{padding:20px 22px 18px}
+.gta-game-info>small{font-size:11px;letter-spacing:1.2px;color:var(--green);font-weight:800}
+.gta-game-info h3{font:800 26px/1.12 'Barlow Condensed';text-transform:uppercase;margin:10px 0 12px;color:#f4f2f7}
+.gta-game-info p{font-size:14px;line-height:1.55;color:var(--muted);min-height:44px}
+.gta-game-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:13px}
+.game-open{border:0;background:transparent;color:var(--green);font-weight:700;cursor:pointer;font-size:14px}
+.game-open b{font-size:22px;margin-left:12px}
+.rockstar-mark{color:var(--green);font-weight:900;font-size:19px}
+.rockstar-note{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:650px){.games-toolbar{display:block}.games-toolbar input{width:100%;margin-bottom:12px}.gta-games-grid{grid-template-columns:1fr;gap:18px}.gta-game-art{height:265px}.gta-game-info{padding:20px 22px}.gta-game-info h3{font-size:27px}}
+
+/* Per-game detail page: Story Mode / GTA Online and paired cheat-code cards */
+.detail-platforms{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 28px}
+.detail-platforms span{padding:10px 14px;border:1px solid #302d35;background:#111015;border-radius:9px;color:#d4d1da;font-size:13px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:7px;background:#100f14;border:1px solid #302d35;border-radius:14px;margin:20px 0 42px}
+.mode-switch button{border:0;border-radius:10px;padding:15px 10px;background:transparent;color:#e8e6ec;font-size:16px;cursor:pointer}
+.mode-switch button.active{background:#a7f000;color:#101400;font-weight:800}
+.mode-switch button span{display:inline-block;margin-left:8px;border:1px solid #a7f000;color:#a7f000;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:1px}
+.mode-switch button.active span{border-color:#101400;color:#101400}
+.detail-codes-heading{margin:0 0 26px}
+.detail-codes-heading h2{font-size:29px;margin:0 0 12px}
+.detail-codes-heading p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
+.detail-codes-list{display:grid;gap:16px}
+.detail-code-card{background:#100f14;border:1px solid #302d35;border-radius:15px;padding:25px 26px}
+.detail-code-card h3{font-size:18px;margin:0 0 20px;color:#f0eef3}
+.detail-code-row{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:16px 14px;border:1px solid #536a16;background:#1a210c;border-radius:12px;color:#f3f4ed;text-align:left;cursor:pointer}
+.detail-code-row:last-of-type{margin-bottom:0}
+.detail-code-row span{color:#85878a;font-size:13px;letter-spacing:.5px;white-space:nowrap}
+.detail-code-row b{color:#a7f000;font:800 21px ui-monospace,monospace;overflow-wrap:anywhere;flex:1}
+.detail-code-row i{font-style:normal;font-size:23px;color:#e4e6df}
+.detail-code-row:active{transform:scale(.99);border-color:#a7f000}
+.detail-effect{color:var(--muted);font-size:13px;line-height:1.5;margin:12px 0 0}
+.game-detail-head{margin-top:24px}
+@media(max-width:650px){
+ .mode-switch{margin:18px 0 38px}.mode-switch button{font-size:14px;padding:14px 5px}
+ .mode-switch button span{font-size:9px;margin-left:3px;padding:3px 6px}
+ .detail-codes-heading h2{font-size:27px}
+ .detail-code-card{padding:23px 26px}
+ .detail-code-row{padding:15px 12px;gap:9px}
+ .detail-code-row span{font-size:12px}
+ .detail-code-row b{font-size:19px}
+}
