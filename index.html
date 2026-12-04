@@ -34,7 +34,30 @@
   <div class="quick-stats"><div><b id="statGames">0</b><span>Jocuri</span></div><div><b id="statCodes">0</b><span>Coduri</span></div><div><b id="statGuides">0</b><span>Ghiduri</span></div></div>
  </section>
  <section id="gamesView" class="view hidden"><div class="page-head"><div class="eyebrow">BIBLIOTECA COMPLETĂ</div><h1>JOCURI <span>GTA</span></h1><p>Alege un titlu pentru a vedea codurile și ghidurile disponibile.</p></div><div id="gamesGrid" class="cards"></div></section>
- <section id="codesView" class="view hidden"><div class="page-head"><div class="eyebrow">CODURI ȘI TRUCURI</div><h1>TOATE <span>CODURILE</span></h1><p>Filtrează după joc, platformă sau categorie.</p></div><div class="filters"><input id="codeSearch" placeholder="Caută cod sau efect..."><select id="gameFilter"><option value="">Toate jocurile</option></select><select id="platformFilter"><option value="">Toate platformele</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Telefon (în joc)</option></select><button id="copyAllCodes" class="secondary-btn" type="button">Copiază lista</button></div><div id="codesList" class="code-list"></div></section>
+ <section id="codesView" class="view hidden">
+  <div class="page-head codes-head"><div class="eyebrow">GTA HUB · BIBLIOTECA DE CHEAT CODES</div><h1>TOATE CODURILE <span>GTA 5</span></h1><p>Baza de coduri pentru PC, PlayStation și Xbox.</p></div>
+  <div class="codes-warning"><b>⚠</b><span><strong>Doar în Story Mode.</strong> Codurile nu funcționează în GTA Online și pot dezactiva realizările / trofeele pentru sesiunea curentă. Salvează înainte să le folosești. <strong>Nu există un cod oficial pentru bani nelimitați.</strong></span></div>
+  <div class="codes-intro"><h2>Găsește codul perfect</h2><p>Mai puțin căutat. Mai multă acțiune.</p></div>
+  <div class="platform-tabs" id="platformTabs">
+   <button class="active" data-platform="PC">▣ <span>PC</span></button>
+   <button data-platform="PlayStation">🎮 <span>PS5 / PS4</span></button>
+   <button data-platform="Xbox">🎮 <span>Xbox Series / One</span></button>
+  </div>
+  <div class="code-search-row"><input id="codeSearch" placeholder="⌕   Caută un cod, o abilitate, un vehicul..."><button id="showFavoritesOnly" class="star" title="Favorite">☆</button></div>
+  <div class="code-category-row" id="codeCategories">
+   <button class="active" data-category="all">▦ <span>Toate codurile</span></button>
+   <button data-category="weapons">⊕ <span>Arme și muniție</span></button>
+   <button data-category="health">♡ <span>Viață și armură</span></button>
+   <button data-category="wanted">⬡ <span>Poliție</span></button>
+   <button data-category="vehicles">🚗 <span>Vehicule</span></button>
+   <button data-category="world">☼ <span>Lume și abilități</span></button>
+  </div>
+  <div class="codes-meta"><span id="codesResultCount">0 coduri disponibile · PC</span><span class="verified-label">✓ Verificate</span></div>
+  <select id="gameFilter" class="codes-game-filter" aria-label="Alege jocul"><option value="">Toate jocurile</option></select>
+  <select id="platformFilter" class="hidden"><option value="PC">PC</option><option value="PlayStation">PlayStation</option><option value="Xbox">Xbox</option><option value="Telefon (în joc)">Telefon (în joc)</option></select>
+  <div id="codesList" class="code-list gta-code-list"></div>
+  <button id="copyAllCodes" class="secondary-btn codes-copy-all" type="button">Copiază lista filtrată</button>
+ </section>
  <section id="favoritesView" class="view hidden"><div class="page-head"><h1>FAVORITELE <span>MELE</span></h1><p>Codurile salvate în contul tău.</p></div><div id="favoritesList" class="code-list"></div></section>
  <section id="howtoView" class="view hidden"><div class="page-head"><h1>CUM INTRODUCI <span>CODURILE</span></h1></div><div class="info-panel"><h3>PC</h3><p>În Story Mode, deschide consola cu tasta ~ (dacă jocul permite) sau introdu codul prin telefonul din joc. Metoda depinde de titlu și platformă.</p><h3>PlayStation / Xbox</h3><p>Introdu combinația de butoane în timpul jocului, fără să fii în meniul de pauză. Unele coduri dezactivează trofeele/achievement-urile pentru sesiunea curentă.</p></div></section>
  <section id="controlsView" class="view hidden"><div class="page-head"><h1>COMENZI <span>PC</span></h1></div><div class="info-panel"><p><b>WASD</b> — deplasare / condus</p><p><b>Space</b> — frână de mână</p><p><b>F</b> — intră/ieși din vehicul</p><p><b>V</b> — schimbă perspectiva camerei</p><p><b>Tab</b> — roata armelor</p><p>Comenzile pot fi modificate din setările jocului.</p></div></section>

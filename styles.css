@@ -38,3 +38,55 @@
  .copy-code,.star{flex:0 0 auto}
  .filters input,.filters select,.filters button{width:100%;min-width:0}
 }
+
+/* GTA 5 cheats page — layout inspired by the supplied reference */
+#codesView{max-width:980px}
+.codes-head{margin:24px 0 30px}
+.codes-head h1{font:900 clamp(38px,5vw,62px)/1 'Barlow Condensed';letter-spacing:-.5px;margin:18px 0 20px}
+.codes-head p{font-size:15px;color:#a7a5ad}
+.codes-warning{display:flex;gap:14px;align-items:flex-start;padding:20px 22px;border:1px solid #59401c;background:#17130c;border-radius:12px;color:#a9a4a0;font-size:13px;line-height:1.9;margin:32px 0 48px}
+.codes-warning>b{font-size:22px;color:#f5ae3b}.codes-warning strong{color:#f4b64b}
+.codes-intro{margin:0 0 24px}.codes-intro h2{font-size:30px;margin:0 0 8px;letter-spacing:-.8px}.codes-intro p{margin:0;color:#929099;font-size:14px}
+.platform-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:7px;background:#0d0c11;border:1px solid #302d35;border-radius:12px;margin-bottom:28px}
+.platform-tabs button,.code-category-row button{background:transparent;color:#e4e2e8;border:1px solid transparent;border-radius:9px;padding:15px 12px;font:500 14px Inter;cursor:pointer;white-space:nowrap}
+.platform-tabs button{display:flex;justify-content:center;align-items:center;gap:12px}
+.platform-tabs button.active,.code-category-row button.active{background:#a7f000;color:#101400}
+.code-search-row{display:flex;gap:12px;margin-bottom:24px}
+.code-search-row input{flex:1;min-width:0;background:#100f14;border:1px solid #302d35;color:white;border-radius:10px;padding:18px 22px;font:15px Inter;outline:none}
+.code-search-row input:focus{border-color:#a7f000}
+.code-search-row .star{width:64px;font-size:25px;border-radius:10px;background:#100f14}
+.code-search-row .star.active{color:#a7f000;border-color:#a7f000}
+.code-category-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:34px;scrollbar-width:thin}
+.code-category-row button{border-color:#302d35;padding:13px 17px;display:flex;gap:10px;align-items:center}
+.codes-meta{display:flex;justify-content:space-between;align-items:center;color:#8f8d96;font-size:13px;margin:0 0 22px}
+.verified-label{color:#929099}.verified-label:first-letter{color:#a7f000}
+.codes-game-filter{display:block;margin:0 0 14px;background:#100f14;color:#aaa;border:1px solid #302d35;border-radius:8px;padding:8px 12px;max-width:240px}
+.gta-code-list{gap:18px}
+.gta-code-card{display:block;padding:32px;border-radius:15px;background:#100f14;border:1px solid #302d35;box-shadow:0 12px 30px #0002}
+.gta-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.gta-category-icon{width:60px;height:60px;display:grid;place-items:center;border-radius:13px;background:#1a240d;color:#a7f000;font-size:30px}
+.gta-fav{border:0;font-size:25px;color:#85818b;padding:5px}.gta-fav:hover{color:#a7f000}
+.gta-code-card h3{font-size:24px;margin:0 0 12px;color:#f1eff4}
+.gta-effect{font-size:15px!important;line-height:1.7;color:#9b98a2!important;margin:0 0 24px!important}
+.gta-category-name{display:block;color:#85818b;font-size:13px;margin-bottom:24px}
+.gta-code-box{border:1px solid #302d35;background:#08080b;border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.gta-code-box>small{font-size:11px;color:#8c8993}
+.gta-code-box>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.gta-code-box code{font:700 22px ui-monospace,monospace;color:#a7f000;overflow-wrap:anywhere}
+.gta-code-box button{background:transparent;border:0;color:#aaa6b0;font-size:25px;cursor:pointer}
+.gta-card-foot{display:flex;justify-content:space-between;color:#85818b;font-size:12px;padding:2px 0 18px;border-bottom:1px solid #302d35}
+.gta-card-foot span:first-child{color:#a7f000}
+.gta-details{padding-top:18px;color:#929099;font-size:13px}
+.gta-details summary{cursor:pointer;list-style:none}.gta-details summary:after{content:'⌄';float:right}
+.gta-details p{line-height:1.6}
+.codes-copy-all{margin-top:20px}
+@media(max-width:650px){
+ #codesView{max-width:100%}.codes-head{margin-top:10px}.codes-head h1{font-size:42px}
+ .codes-warning{margin:25px 0 40px;padding:16px;font-size:12px}
+ .codes-intro h2{font-size:27px}
+ .platform-tabs{gap:4px;padding:5px}.platform-tabs button{padding:13px 4px;gap:5px;font-size:12px}
+ .code-search-row input{padding:16px 13px;font-size:13px}.code-search-row .star{width:56px}
+ .code-category-row{margin-right:-16px}.code-category-row button{padding:12px 14px;font-size:12px}
+ .gta-code-card{padding:22px}.gta-card-top{margin-bottom:24px}.gta-category-icon{width:52px;height:52px}
+ .gta-code-card h3{font-size:22px}.gta-code-box{padding:15px}.gta-code-box code{font-size:18px}
+}

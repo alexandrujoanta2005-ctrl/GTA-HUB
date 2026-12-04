@@ -88,3 +88,22 @@ where not exists (
  select 1 from public.codes c
  where c.game_id=g.id and c.title=s.title and c.code=s.code and c.platform=s.platform
 );
+
+
+-- Completare catalog GTA V: cele 36 de intrări compatibile cu PC
+-- Unele intrări speciale se activează numai prin telefonul personajului.
+with seed(game_title,title,code,effect,platform) as (values
+ ('Grand Theft Auto V','Spawn Dodo','EXTINCT','Apare avionul hidroavion Dodo; necesită deblocarea evenimentului Sea Plane','PC'),
+ ('Grand Theft Auto V','Spawn Duke O’Death','DEATHCAR','Apare mașina blindată Duke O’Death; necesită deblocarea evenimentului Duel','PC'),
+ ('Grand Theft Auto V','Spawn Kraken','BUBBLES','Apare submarinul Kraken; necesită deblocarea provocării Wildlife Photography','PC'),
+ ('Grand Theft Auto V','Director Mode (cod PC)','JRTALENT','Deschide Director Mode; codul poate fi introdus în consola de cheat-uri','PC'),
+ ('Grand Theft Auto V','Director Mode (telefon)','1-999-578-25368','Deschide Director Mode folosind telefonul personajului','PC'),
+ ('Grand Theft Auto V','Telefon negru (easter egg)','1-999-367-3767','Activează efectul Black Cellphone; cod special introdus prin telefonul personajului','PC')
+)
+insert into public.codes(game_id,title,code,effect,platform)
+select g.id,seed.title,seed.code,seed.effect,seed.platform
+from seed join public.games g on lower(g.title)=lower(seed.game_title)
+where not exists(
+ select 1 from public.codes c
+ where c.game_id=g.id and c.title=seed.title and c.code=seed.code and c.platform=seed.platform
+);
