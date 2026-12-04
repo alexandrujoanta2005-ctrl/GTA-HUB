@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18"><meta name="description" content="GTA HUB — coduri, jocuri și ghiduri Grand Theft Auto."><title>GTA HUB</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/pwa-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="splash" aria-live="polite">
+ <div class="splash-content">
+  <img class="splash-icon" src="assets/pwa-192.png" alt="GTA HUB">
+  <div class="splash-title">GTA <span>HUB</span></div>
+  <p class="splash-credit">Creator: Alexandru Joantă</p>
+  <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+  <div id="progressText" class="progress-text">0%</div>
+ </div>
+</div>
+<header class="top"><button id="menuBtn" class="icon-btn" aria-label="Deschide meniul">☰</button><a class="brand" href="#"><b>GTA</b><span>HUB</span><small>LOS SANTOS, FĂRĂ LIMITE.</small></a><div class="top-right"><span class="mode">● STORY MODE</span><button id="accountBtn" class="account">♙ <span>Contul meu</span></button></div></header>
+<aside id="sidebar" class="sidebar">
+ <div class="side-label">EXPLORARE</div>
+ <button class="nav-item active" data-view="home">▦ <span>Panou principal</span></button>
+ <button class="nav-item" data-view="games">🎮 <span>Jocuri GTA</span></button>
+ <button class="nav-item" data-view="codes">›_ <span>Toate codurile</span><em id="codeCount">0</em></button>
+ <button class="nav-item" data-view="favorites">☆ <span>Favoritele mele</span></button>
+ <div class="side-label">GHIDUL TĂU</div>
+ <button class="nav-item" data-view="howto">▣ <span>Cum introduci codurile</span></button>
+ <button class="nav-item" data-view="controls">⌨ <span>Comenzi PC</span></button>
+ <button class="nav-item" data-view="vehicles">♧ <span>Vehicule disponibile</span></button>
+ <button class="nav-item" data-view="tips">♧ <span>Sfaturi și trucuri</span></button>
+ <button class="nav-item" data-view="faq">ⓘ <span>Întrebări frecvente</span></button>
+ <button class="nav-item" data-view="install">⇩ <span>Descarcă aplicația</span></button>
+ <div class="side-note"><b>● Coduri verificate · Story Mode</b><p>Un ghid independent, creat pentru comunitatea GTA V.</p><small>Nu este afiliat cu Rockstar Games.</small></div>
+</aside>
+<main id="main">
+ <section id="homeView" class="view">
+  <div class="video-wrap"><video id="introVideo" autoplay muted loop playsinline poster="assets/hero.svg"><source src="" type="video/mp4"></video><div class="video-fallback"><span>GTA HUB</span><small>LOS SANTOS · GAMEPLAY & GHIDURI</small></div><div class="video-controls"><button id="soundBtn">◖ Fără sunet</button><button id="videoBtn">Ⅱ Oprește</button></div></div>
+  <div class="hero-copy"><div class="eyebrow">● GHIDUL COMPLET PENTRU GTA V</div><h1>GTA 5 CHEATS.<br><span>REGULILE TALE.</span></h1><p>Toate codurile GTA 5, într-un singur loc. Alege platforma, găsește codul și transformă jocul în terenul tău de joacă.</p><div class="trust"><span>⬡ Coduri verificate</span><span>🎮 Toate platformele</span><span>ϟ Acces instant</span></div></div>
+  <div class="feature-card"><div class="feature-art"><b>GTA</b><small>SELECTEAZĂ JOCUL · 1997–2026</small><h2>TOATE LUMILE GTA. UN SINGUR LOC.</h2><p>Alege jocul, descoperă ghiduri, coduri și comenzile preferate.</p></div></div>
+  <div class="quick-stats"><div><b id="statGames">0</b><span>Jocuri</span></div><div><b id="statCodes">0</b><span>Coduri</span></div><div><b id="statGuides">0</b><span>Ghiduri</span></div></div>
+ </section>
+ <section id="gamesView" class="view hidden"><div class="page-head"><div class="eyebrow">BIBLIOTECA COMPLETĂ</div><h1>JOCURI <span>GTA</span></h1><p>Alege un titlu pentru a vedea codurile și ghidurile disponibile.</p></div><div id="gamesGrid" class="cards"></div></section>
+ <section id="codesView" class="view hidden"><div class="page-head"><div class="eyebrow">CODURI ȘI TRUCURI</div><h1>TOATE <span>CODURILE</span></h1><p>Filtrează după joc, platformă sau categorie.</p></div><div class="filters"><input id="codeSearch" placeholder="Caută cod sau efect..."><select id="gameFilter"><option value="">Toate jocurile</option></select><select id="platformFilter"><option value="">Toate platformele</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Telefon (în joc)</option></select><button id="copyAllCodes" class="secondary-btn" type="button">Copiază lista</button></div><div id="codesList" class="code-list"></div></section>
+ <section id="favoritesView" class="view hidden"><div class="page-head"><h1>FAVORITELE <span>MELE</span></h1><p>Codurile salvate în contul tău.</p></div><div id="favoritesList" class="code-list"></div></section>
+ <section id="howtoView" class="view hidden"><div class="page-head"><h1>CUM INTRODUCI <span>CODURILE</span></h1></div><div class="info-panel"><h3>PC</h3><p>În Story Mode, deschide consola cu tasta ~ (dacă jocul permite) sau introdu codul prin telefonul din joc. Metoda depinde de titlu și platformă.</p><h3>PlayStation / Xbox</h3><p>Introdu combinația de butoane în timpul jocului, fără să fii în meniul de pauză. Unele coduri dezactivează trofeele/achievement-urile pentru sesiunea curentă.</p></div></section>
+ <section id="controlsView" class="view hidden"><div class="page-head"><h1>COMENZI <span>PC</span></h1></div><div class="info-panel"><p><b>WASD</b> — deplasare / condus</p><p><b>Space</b> — frână de mână</p><p><b>F</b> — intră/ieși din vehicul</p><p><b>V</b> — schimbă perspectiva camerei</p><p><b>Tab</b> — roata armelor</p><p>Comenzile pot fi modificate din setările jocului.</p></div></section>
+ <section id="vehiclesView" class="view hidden"><div class="page-head"><h1>VEHICULE <span>DISPONIBILE</span></h1></div><div id="vehiclesList" class="cards"></div></section>
+ <section id="tipsView" class="view hidden"><div class="page-head"><h1>SFATURI ȘI <span>TRUCURI</span></h1></div><div id="tipsList" class="cards"></div></section>
+ <section id="faqView" class="view hidden"><div class="page-head"><h1>ÎNTREBĂRI <span>FRECVENTE</span></h1></div><div class="info-panel"><h3>Codurile funcționează în GTA Online?</h3><p>Nu. Codurile clasice sunt pentru Story Mode și nu funcționează în GTA Online.</p><h3>Pot salva coduri?</h3><p>Da. Conectează-te pentru a salva favoritele în contul tău.</p><h3>Cum devin administrator?</h3><p>Administratorul este contul Google cu adresa configurată în setările proiectului Supabase.</p></div></section>
+ <section id="installView" class="view hidden">
+  <div class="page-head"><div class="eyebrow">GTA HUB · PWA</div><h1>INSTALEAZĂ <span>APLICAȚIA</span></h1><p>Adaugă GTA HUB pe ecranul principal al telefonului. Nu ai nevoie de App Store.</p></div>
+  <div class="install-grid">
+   <article class="install-card">
+    <div class="install-icon"></div><div class="install-tag">RECOMANDAT · FĂRĂ PROFIL</div><h2>iPhone / iPad · Safari</h2>
+    <ol><li>Deschide această pagină în <b>Safari</b>.</li><li>Apasă butonul <b>Partajează</b> (pătratul cu săgeata în sus).</li><li>Alege <b>Adaugă pe ecranul principal</b>. Dacă apare, activează „Deschide ca aplicație web”.</li><li>Apasă <b>Adaugă</b>. Pictograma GTA HUB va apărea pe ecran.</li></ol>
+    <p class="install-note">Pe iPhone, metoda Safari este cea mai simplă și recomandată. Deschiderea din Chrome nu oferă aceeași opțiune de instalare.</p>
+   </article>
+   <article class="install-card">
+    <div class="install-icon">▣</div><div class="install-tag">ALTERNATIVĂ · WEB CLIP</div><h2>iPhone · Profil Web Clip</h2>
+    <p>Profilul creează o pictogramă care deschide site-ul GTA HUB în Safari.</p>
+    <button id="webClipBtn" class="install-action">⇩ Descarcă profilul Web Clip</button>
+    <ol><li>Descarcă profilul din Safari.</li><li>Deschide <b>Configurări → Profil descărcat</b>. Dacă nu apare: General → VPN și gestionare dispozitiv.</li><li>Verifică numele GTA HUB și domeniul, apoi apasă <b>Instalează</b>.</li></ol>
+    <p class="install-note warning">Profilul nu este semnat și iOS îl poate afișa ca „Neverificat”. Instalează-l doar dacă ai descărcat chiar tu profilul de pe domeniul oficial al aplicației. Nu este o aplicație App Store.</p>
+   </article>
+   <article class="install-card">
+    <div class="install-icon">▯</div><div class="install-tag">ANDROID</div><h2>Android · Chrome</h2>
+    <p>Instalează GTA HUB ca aplicație web pe telefon.</p>
+    <button id="androidInstallBtn" class="install-action">⇩ Instalează GTA HUB</button>
+    <ol><li>Deschide GTA HUB în Chrome.</li><li>Apasă meniul cu trei puncte <b>⋮</b>.</li><li>Alege <b>Instalează aplicația</b> sau <b>Add to Home screen</b>.</li></ol>
+    <p class="install-note">Dacă butonul direct de instalare nu este disponibil, folosește meniul Chrome.</p>
+   </article>
+  </div>
+ </section>
+ <section id="accountView" class="view hidden"><div class="page-head"><h1>CONTUL <span>MEU</span></h1></div><div class="info-panel"><p id="accountStatus">Nu ești conectat.</p><button id="googleBtn" class="primary-btn">Continuă cu Google</button><button id="signOutBtn" class="secondary-btn hidden">Deconectare</button><p class="muted">Poți naviga și fără cont. Autentificarea este necesară pentru favorite și administrare.</p></div></section>
+ <section id="adminView" class="view hidden"><div class="page-head"><div class="eyebrow">ACCES RESTRICȚIONAT</div><h1>PANOU <span>ADMIN</span></h1><p>Adaugă și gestionează jocuri, coduri, ghiduri și vehicule. Datele sunt salvate în Supabase.</p></div>
+  <div class="admin-tabs"><button data-admin="games">Jocuri</button><button data-admin="codes">Coduri</button><button data-admin="guides">Ghiduri</button><button data-admin="vehicles">Vehicule</button><button data-admin="tips">Sfaturi</button></div>
+  <form id="adminForm" class="admin-form"><div id="adminFields"></div><button class="primary-btn">Salvează în Supabase</button></form><div id="adminRows"></div>
+ </section>
+</main>
+<footer><b>GTA<span>HUB</span></b><p>Creat de Alexandru Joantă · Proiect fan-made, neafiliat Rockstar Games.</p></footer>
+<div id="toast" role="status"></div><script type="module" src="app.js"></script></body></html>

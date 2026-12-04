@@ -1,0 +1,46 @@
+# GTA HUB — Supabase Edition
+
+Versiune extinsă, inspirată de capturile trimise: meniu lateral, antet compact, video/hero, carduri GTA, secțiuni coduri și ghiduri, mod Story Mode, PWA și panou de administrator. Interfața este responsive pentru telefon și desktop.
+
+## 1. Configurează Supabase
+1. Creează un proiect la https://supabase.com/.
+2. În Authentication → Providers activează Google și configurează OAuth în Google Cloud.
+3. În Authentication → URL Configuration adaugă URL-ul GitHub Pages la Site URL și Redirect URLs.
+4. În SQL Editor rulează tot fișierul `supabase-schema.sql`.
+5. În `config.js` înlocuiește `SUPABASE_URL` și `SUPABASE_ANON_KEY` cu Project URL și anon/public key din Project Settings → API.
+6. Emailul de administrator este `alexandrujoanta6@gmail.com`. Conectează-te cu acel cont Google.
+7. Nu publica niciodată cheia `service_role`.
+
+## 2. Publică pe GitHub Pages
+Încarcă toate fișierele în repository, apoi Settings → Pages → Deploy from a branch → main → /(root).
+
+## 3. Conținut
+Panoul Admin permite adăugare și ștergere pentru jocuri, coduri, ghiduri, vehicule și sfaturi. Coperțile/imagini se pot stoca în bucket-ul `gta-media`; introdu momentan URL-urile publice în câmpurile de imagine. Favoritele se salvează pe utilizator.
+
+## 4. Video introductiv
+În `index.html`, înlocuiește `src=""` de la `introVideo` cu URL-ul public al videoclipului tău (ideal MP4 optimizat). Autoplay cu sunet este blocat de multe browsere; pornește muted și utilizatorul poate activa sunetul.
+
+## Notă importantă
+Aplicația se conectează direct la Supabase și nu folosește date locale ca bază de date. Înainte de configurarea `config.js` va afișa erori de conectare. Catalogul inițial trebuie populat din Panoul Admin după conectare. GTA HUB este un proiect fan-made, neafiliat Rockstar Games.
+
+
+## Ecran de încărcare și pornire
+Ecranul de pornire folosește iconița GTA HUB, numele creatorului și bara de progres inspirate de referința trimisă. Progresul este animat, iar ecranul dispare chiar dacă Supabase nu răspunde, astfel încât pagina să nu rămână blocată la încărcare. Dacă Supabase nu este configurat, aplicația afișează un mesaj de configurare; datele nu sunt salvate local.
+
+
+## Instalare PWA pe telefon
+- În meniul lateral există acum pagina „Descarcă aplicația”.
+- iPhone/iPad: recomandat Safari → Partajează → Adaugă pe ecranul principal.
+- iPhone Web Clip: butonul generează un profil `.mobileconfig` cu pictograma GTA HUB și domeniul curent al site-ului; profilul se instalează manual din Configurări → Profil descărcat. Profilul nu este semnat, iar iOS poate afișa avertismentul „Neverificat”.
+- Android: butonul folosește promptul nativ Chrome dacă browserul îl oferă; altfel sunt afișați pașii pentru meniul Chrome.
+- Manifestul folosește pictogramele PNG 192/512 furnizate, iar service worker-ul cache-uiește doar shell-ul și resursele statice, nu datele Supabase.
+- Publică aplicația pe HTTPS pentru ca PWA și service worker-ul să funcționeze.
+
+
+## Catalog inițial de cheat codes
+După `supabase-schema.sql`, rulează și `supabase-seed-codes.sql`. Acesta adaugă catalog inițial pentru GTA V (coduri PC și numere de telefon în joc), GTA IV (telefon), San Andreas, Vice City și GTA III (PC). Scriptul poate fi rulat din nou fără să dubleze rândurile pe care le gestionează.
+- Pentru GTA V și GTA IV, numerele „Telefon (în joc)” se introduc în telefonul personajului din joc, nu pe telefonul real.
+- În pagina Coduri poți filtra după joc și platformă, căuta, copia un cod sau copia lista filtrată.
+- Interfața este adaptată pentru telefon.
+- GTA Online nu acceptă aceste cheat codes; sunt destinate modurilor single-player / Story Mode.
+- Catalogul este o selecție inițială utilă, nu pretinde că include absolut fiecare cod din fiecare ediție, port și extensie GTA. Codurile diferă uneori între ediții.
