@@ -159,3 +159,25 @@ html{width:100%;min-height:100%;overscroll-behavior:none;-webkit-text-size-adjus
 body{width:100%;min-height:100vh;min-height:100dvh;margin:0;overscroll-behavior-y:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @supports (-webkit-touch-callout:none){html,body{height:100%;min-height:100%;-webkit-user-select:none;user-select:none}input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}}
 #main{min-height:100vh;min-height:100dvh}
+
+
+/* iPhone PWA: keep navigation below the iOS status bar and reachable */
+:root{--gta-safe-top:env(safe-area-inset-top, 0px)}
+.top{
+  top:var(--gta-safe-top);
+  height:76px;
+  min-height:76px;
+  padding-top:0;
+  z-index:200;
+  visibility:visible;
+  pointer-events:auto;
+}
+.sidebar{top:calc(76px + var(--gta-safe-top));z-index:190}
+@media(max-width:850px){
+  .top{left:0;right:0;padding-left:14px;padding-right:14px}
+  main{padding-top:calc(92px + var(--gta-safe-top))}
+}
+@media(display-mode:standalone){
+  .top{top:var(--gta-safe-top)}
+  .sidebar{top:calc(76px + var(--gta-safe-top))}
+}
