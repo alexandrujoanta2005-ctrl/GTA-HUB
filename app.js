@@ -47,7 +47,28 @@ const titles={games:'Jocuri',codes:'Coduri',guides:'Ghiduri',vehicles:'Vehicule'
 const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)};
 const isAdmin=()=>user?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function loadAll(){for(const k of Object.keys(tables)){const {data,error}=await db.from(tables[k]).select('*').order('created_at',{ascending:false});if(error){console.warn(error.message);continue;}({games,codes,guides,vehicles,tips}[k]=data||[])}$('codeCount').textContent=codes.length;$('statGames').textContent=games.length;$('statCodes').textContent=codes.length;$('statGuides').textContent=guides.length;renderGames();renderCodes();renderFavorites();renderSimple('vehiclesList',vehicles);renderSimple('tipsList',tips);fillGameFilter();if(isAdmin())renderAdminRows();}
+async function loadAll(){
+ if(db){
+  for(const k of Object.keys(tables)){
+   const {data,error}=await db.from(tables[k]).select('*').order('created_at',{ascending:false});
+   if(error){console.warn(error.message);continue;}
+   ({games,codes,guides,vehicles,tips}[k]=data||[]);
+  }
+ }
+ // GTA V local informational catalog is always included, regardless of Supabase state.
+ const gtaGame=games.find(g=>String(g.title||'').toLowerCase()==='grand theft auto v');
+ const gtaGameId=gtaGame?.id || 'local-gta5';
+ if(!gtaGame){
+  games.unshift({id:'local-gta5',title:'Grand Theft Auto V',release_year:'2013',description:'Coduri Story Mode pentru PC.'});
+ }
+ const localRows=localGtaVCodes.map(c=>({...c,game_id:gtaGameId}));
+ const localCodes=localRows.map(c=>c.code);
+ codes=codes.filter(c=>!(String(c.game_id)===String(gtaGameId)&&c.platform==='PC') && !(c.platform==='PC'&&localCodes.includes(c.code)));
+ codes=[...codes,...localRows];
+ $('codeCount').textContent=codes.length;$('statGames').textContent=games.length;$('statCodes').textContent=codes.length;$('statGuides').textContent=guides.length;
+ renderGames();renderCodes();renderFavorites();renderSimple('vehiclesList',vehicles);renderSimple('tipsList',tips);fillGameFilter();
+ if(isAdmin())renderAdminRows();
+}
 function renderGames(){ $('gamesGrid').innerHTML=games.map(g=>`<article class="game-card">${g.cover_url?`<img src="${esc(g.cover_url)}" alt="">`:`<div class="cover-placeholder">${esc(g.title)}</div>`}<h3>${esc(g.title)}</h3><p>${esc(g.release_year||'')}</p><button class="secondary-btn" data-game="${esc(g.id)}">Vezi coduri</button></article>`).join('');document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{showView('codes');$('gameFilter').value=b.dataset.game;renderCodes()})}
 function codeCategory(c){const t=`${c.title||''} ${c.effect||''}`.toLowerCase();if(/arm|muni|exploz|glon|weapon|ammo|pistol|rifle|shotgun/.test(t))return 'weapons';if(/via|armur|sănăt|invinc|health|armor/.test(t))return 'health';if(/poli|nivel de urmăr|wanted|stea|urmăr/.test(t))return 'wanted';if(/vehicul|mașin|masin|elicopter|avion|motocic|barc|spawn|comet|buzzard|rapid gt/.test(t))return 'vehicles';return 'world'}
 function renderCodes(){let q=$('codeSearch').value.toLowerCase(),gid=$('gameFilter').value,plat=$('platformFilter').value,rows=codes.filter(c=>(!gid||c.game_id==gid)&&(!plat||c.platform===plat)&&(!showOnlyFavorites||favorites.includes(c.id))&&(activeCodeCategory==='all'||codeCategory(c)===activeCodeCategory)&&(`${c.title} ${c.effect} ${c.code}`.toLowerCase().includes(q)));$('codesResultCount').textContent=`${rows.length} coduri disponibile · ${plat==='PlayStation'?'PS':plat==='Xbox'?'Xbox':plat||'Toate platformele'}`;$('codesList').innerHTML=rows.map(c=>`<article class="code-card gta-code-card"><div class="gta-card-top"><span class="gta-category-icon">${codeCategory(c)==='health'?'♡':codeCategory(c)==='weapons'?'⊕':codeCategory(c)==='vehicles'?'🚗':codeCategory(c)==='wanted'?'⬡':'✦'}</span><button class="star gta-fav" data-fav="${c.id}" title="Adaugă la favorite">${favorites.includes(c.id)?'♥':'☆'}</button></div><div class="grow"><h3>${esc(c.title)}</h3><p class="gta-effect">${esc(c.effect||'Cod disponibil pentru joc.')}</p><small class="gta-category-name">${codeCategory(c)==='health'?'Viață și armură':codeCategory(c)==='weapons'?'Arme și muniție':codeCategory(c)==='vehicles'?'Vehicule':codeCategory(c)==='wanted'?'Poliție':'Lume și abilități'}</small></div><div class="gta-code-box"><small>⌨ COD PENTRU ${esc((c.platform||'PC').toUpperCase())}</small><div><code>${esc(c.code)}</code><button class="copy-code" data-copy="${esc(c.code)}" aria-label="Copiază codul">▢</button></div></div><div class="gta-card-foot"><span>✓ Cod verificat</span><span>${esc(c.platform||'PC')}</span></div><details class="gta-details"><summary>Toate platformele și detalii</summary><p>${esc(c.effect||'')}</p><p>Platformă: ${esc(c.platform||'nespecificată')}</p></details></article>`).join('')||'<p class="muted">Nu există coduri pentru filtrele alese. Încearcă altă platformă sau categorie.</p>';document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.fav));document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast('Cod copiat!')}catch{toast('Selectează și copiază codul manual.')}})}
@@ -121,10 +142,7 @@ const progressTimer = setInterval(() => {
 }, 110);
 async function boot(){
   if(!db){
-    games=[{id:'local-gta5',title:'Grand Theft Auto V',release_year:'2013',description:'Coduri Story Mode pentru PC.'}];
-    codes=localGtaVCodes;
-    $('codeCount').textContent=codes.length;$('statGames').textContent=games.length;$('statCodes').textContent=codes.length;$('statGuides').textContent='0';
-    renderGames();renderCodes();renderFavorites();fillGameFilter();
+    await loadAll();
     $('accountStatus').textContent='Mod informativ: codurile GTA 5 sunt disponibile fără conectare.';
     toast('Catalog local încărcat: 36 de coduri GTA 5.');
     return;
