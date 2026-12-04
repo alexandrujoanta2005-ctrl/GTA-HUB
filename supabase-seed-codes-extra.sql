@@ -89,21 +89,55 @@ where not exists (
  where c.game_id=g.id and c.title=s.title and c.code=s.code and c.platform=s.platform
 );
 
-
--- Completare catalog GTA V: cele 36 de intrări compatibile cu PC
--- Unele intrări speciale se activează numai prin telefonul personajului.
+/*
+ * GTA V: setul de 36 de coduri cerut pentru afișarea în filtrul PC.
+ * Numerele marcate „telefon în joc” se introduc pe telefonul personajului,
+ * dar sunt disponibile în versiunea PC a jocului.
+ * Script idempotent: nu creează duplicate la reexecutare.
+ */
 with seed(game_title,title,code,effect,platform) as (values
- ('Grand Theft Auto V','Spawn Dodo','EXTINCT','Apare avionul hidroavion Dodo; necesită deblocarea evenimentului Sea Plane','PC'),
- ('Grand Theft Auto V','Spawn Duke O’Death','DEATHCAR','Apare mașina blindată Duke O’Death; necesită deblocarea evenimentului Duel','PC'),
- ('Grand Theft Auto V','Spawn Kraken','BUBBLES','Apare submarinul Kraken; necesită deblocarea provocării Wildlife Photography','PC'),
- ('Grand Theft Auto V','Director Mode (cod PC)','JRTALENT','Deschide Director Mode; codul poate fi introdus în consola de cheat-uri','PC'),
- ('Grand Theft Auto V','Director Mode (telefon)','1-999-578-25368','Deschide Director Mode folosind telefonul personajului','PC'),
- ('Grand Theft Auto V','Telefon negru (easter egg)','1-999-367-3767','Activează efectul Black Cellphone; cod special introdus prin telefonul personajului','PC')
+ ('Grand Theft Auto V','Invincibilitate (5 minute)','PAINKILLER','Devii invincibil timp de 5 minute.','PC'),
+ ('Grand Theft Auto V','Viață și armură','TURTLE','Reface sănătatea și armura la maximum.','PC'),
+ ('Grand Theft Auto V','Crește nivelul de urmărire','FUGITIVE','Adaugă un nivel de urmărire al poliției.','PC'),
+ ('Grand Theft Auto V','Scade nivelul de urmărire','LAWYERUP','Reduce nivelul de urmărire al poliției.','PC'),
+ ('Grand Theft Auto V','Reîncarcă abilitatea specială','POWERUP','Reîncarcă abilitatea specială a personajului.','PC'),
+ ('Grand Theft Auto V','Toate armele','TOOLUP','Primești arme și muniție.','PC'),
+ ('Grand Theft Auto V','Muniție explozivă','HIGHEX','Gloanțele provoacă explozii.','PC'),
+ ('Grand Theft Auto V','Gloanțe incendiare','INCENDIARY','Gloanțele aprind țintele.','PC'),
+ ('Grand Theft Auto V','Lovituri corp la corp explozive','HOTHANDS','Loviturile corp la corp provoacă explozii.','PC'),
+ ('Grand Theft Auto V','Alergare rapidă','CATCHME','Alergi mai repede.','PC'),
+ ('Grand Theft Auto V','Înot rapid','GOTGILLS','Înoți mai repede.','PC'),
+ ('Grand Theft Auto V','Săritură foarte înaltă','HOPTOIT','Poți sări mult mai sus.','PC'),
+ ('Grand Theft Auto V','Parașută','SKYDIVE','Primești o parașută.','PC'),
+ ('Grand Theft Auto V','Skyfall','SKYFALL','Te aruncă în cădere liberă de la înălțime.','PC'),
+ ('Grand Theft Auto V','Mod beat','LIQUOR','Activează efectul de ebrietate.','PC'),
+ ('Grand Theft Auto V','Slow motion','SLOWMO','Încetinește timpul; repetă pentru intensitate.','PC'),
+ ('Grand Theft Auto V','Țintire în slow motion','DEADEYE','Încetinește țintirea.','PC'),
+ ('Grand Theft Auto V','Gravitație lunară','FLOATER','Reduce gravitația.','PC'),
+ ('Grand Theft Auto V','Mașini alunecoase','SNOWDAY','Vehiculele pierd aderența.','PC'),
+ ('Grand Theft Auto V','Schimbă vremea','MAKEITRAIN','Schimbă tipul vremii.','PC'),
+ ('Grand Theft Auto V','Spawn BMX','BANDIT','Apare o bicicletă BMX.','PC'),
+ ('Grand Theft Auto V','Spawn Buzzard','BUZZOFF','Apare elicopterul Buzzard.','PC'),
+ ('Grand Theft Auto V','Spawn Caddy','HOLEIN1','Apare mașinuța de golf Caddy.','PC'),
+ ('Grand Theft Auto V','Spawn Comet','COMET','Apare mașina sport Comet.','PC'),
+ ('Grand Theft Auto V','Spawn Duster','FLYSPRAY','Apare avionul Duster.','PC'),
+ ('Grand Theft Auto V','Spawn Limo','VINEWOOD','Apare o limuzină.','PC'),
+ ('Grand Theft Auto V','Spawn PCJ-600','ROCKET','Apare motocicleta PCJ-600.','PC'),
+ ('Grand Theft Auto V','Spawn Rapid GT','RAPIDGT','Apare mașina Rapid GT.','PC'),
+ ('Grand Theft Auto V','Spawn Sanchez','OFFROAD','Apare motocicleta Sanchez.','PC'),
+ ('Grand Theft Auto V','Spawn Stunt Plane','BARNSTORM','Apare avionul acrobatic Mallard.','PC'),
+ ('Grand Theft Auto V','Spawn Trashmaster','TRASHED','Apare camionul de gunoi.','PC'),
+ ('Grand Theft Auto V','Spawn Dodo (telefon în joc)','1-999-398-4628','Apare hidroavionul Dodo; necesită deblocare. Introdu numărul în telefonul personajului.','PC'),
+ ('Grand Theft Auto V','Spawn Duke O’Death (telefon în joc)','1-999-332-8427','Apare Duke O’Death; necesită deblocare. Introdu numărul în telefonul personajului.','PC'),
+ ('Grand Theft Auto V','Spawn Kraken (telefon în joc)','1-999-282-2537','Apare submarinul Kraken; necesită deblocare. Introdu numărul în telefonul personajului.','PC'),
+ ('Grand Theft Auto V','Director Mode (telefon în joc)','1-999-578-25368','Deschide Director Mode prin telefonul personajului.','PC'),
+ ('Grand Theft Auto V','Black Cellphone (telefon în joc)','1-999-367-3767','Activează efectul Black Cellphone prin telefonul personajului.','PC')
 )
 insert into public.codes(game_id,title,code,effect,platform)
-select g.id,seed.title,seed.code,seed.effect,seed.platform
-from seed join public.games g on lower(g.title)=lower(seed.game_title)
-where not exists(
+select g.id,s.title,s.code,s.effect,s.platform
+from seed s
+join public.games g on lower(g.title)=lower(s.game_title)
+where not exists (
  select 1 from public.codes c
- where c.game_id=g.id and c.title=seed.title and c.code=seed.code and c.platform=seed.platform
+ where c.game_id=g.id and c.code=s.code and c.platform=s.platform
 );
