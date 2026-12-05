@@ -392,3 +392,43 @@ html,body{background:#090d18!important}
 #adminView .admin-form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 #adminView .primary-btn{box-shadow:0 7px 18px rgba(165,240,0,.16)}
 @media(max-width:760px){.top-account-avatar{width:32px;height:32px;flex-basis:32px}#adminView .page-head{padding:18px}#adminView .admin-form,#adminView .admin-tool-card{padding:14px}}
+
+.mobile-nav-item{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mobile-nav-item.active{color:#a5f000!important;background:rgba(165,240,0,.10)!important}
+.mobile-nav-item:active{transform:scale(.97)}
+
+/* Setări vizuale și personalizare utilizator */
+body{font-family:var(--gta-user-font,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif)}
+body.has-custom-background{background-color:#070b14;background-image:linear-gradient(rgba(5,9,18,.88),rgba(5,9,18,.92)),var(--gta-user-background);background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 34px}
+.settings-card{min-width:0;padding:20px;border:1px solid #2a3b55;border-radius:20px;background:linear-gradient(145deg,#142238,#0c1524);box-shadow:0 12px 30px #0003}
+.settings-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(165,240,0,.12);color:#a5f000;font-size:23px;font-weight:900}
+.settings-card h2{margin:14px 0 8px}.settings-card p{color:#aebbd0;line-height:1.55}
+.settings-card label{display:block;margin:12px 0 7px;color:#d9e2f0;font-weight:700}
+.settings-card input,.settings-card select{width:100%;max-width:100%;padding:12px;border:1px solid #34445e;border-radius:12px;background:#0b1423;color:#f5f7fb}
+.settings-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.settings-preview{display:block;width:100%;max-height:210px;object-fit:cover;border-radius:14px;margin-top:12px;border:1px solid #33445e}
+@media(max-width:700px){.settings-grid{grid-template-columns:1fr}.settings-card{padding:16px}}
+
+/* Teme personalizate */
+body[data-theme="light"]{background:#edf1f7;color:#172033}
+body[data-theme="light"] .settings-card,body[data-theme="light"] .game-card{background:#fff;color:#172033;border-color:#ccd5e2}
+body[data-theme="midnight"]{background:#050d1c}
+:root{--gta-accent:#a5f000}
+.primary-btn,.mobile-nav-item.active{--local-accent:var(--gta-accent)}
+body[data-accent="blue"] .primary-btn,body[data-accent="blue"] .mobile-nav-item.active{background:#38a5ff;color:#061322}
+body[data-accent="red"] .primary-btn,body[data-accent="red"] .mobile-nav-item.active{background:#ff4d5d;color:#21070b}
+body[data-accent="purple"] .primary-btn,body[data-accent="purple"] .mobile-nav-item.active{background:#b18cff;color:#160c25}
+body[data-accent="orange"] .primary-btn,body[data-accent="orange"] .mobile-nav-item.active{background:#ff9c35;color:#241306}
+.no-animations *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.custom-cursor{cursor:crosshair}
+.custom-home-hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.custom-splash{position:fixed;inset:0;z-index:100000;background:#050914;display:grid;place-items:center;overflow:hidden}
+.custom-splash.hidden{display:none}
+.custom-splash-media,.custom-splash-media img,.custom-splash-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.custom-splash:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,8,17,.88),rgba(3,8,17,.15))}
+.custom-splash-content{position:relative;z-index:2;text-align:center;color:#fff;padding:24px}
+.custom-splash-content>b{font-size:clamp(42px,10vw,76px);font-weight:1000;letter-spacing:-3px}
+.custom-splash-content>b span{color:var(--gta-accent)}
+.custom-splash-content p{letter-spacing:3px;color:#d4deed}
+.custom-splash-content button{margin-top:24px;padding:15px 28px;border:0;border-radius:14px;background:var(--gta-accent);font-weight:900;color:#111}
