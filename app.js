@@ -98,7 +98,7 @@ async function loadAll(){
  codes=codes.filter(c=>!(String(c.game_id)===String(gtaGameId)&&c.platform==='PC') && !(c.platform==='PC'&&localCodes.includes(c.code)));
  codes=[...codes,...localRows];
  $('codeCount').textContent=codes.length;$('statGames').textContent=games.length;$('statCodes').textContent=codes.length;$('statGuides').textContent=guides.length;
- renderGames();renderRockstarGames();renderCodes();renderFavorites();renderPcControls();renderSimple('vehiclesList',vehicles);renderSimple('tipsList',tips);fillGameFilter();
+ renderGames();renderRockstarGames();renderCodes();renderFavorites();renderPcControls();renderVehicles();renderSimple('tipsList',tips);fillGameFilter();
  if(isAdmin()&&tables[adminType])renderAdminRows();
 }
 const pcCategoryRo={
@@ -241,6 +241,16 @@ function renderFavorites(){$('favoritesList').innerHTML=favorites.length?favorit
 async function loadFavorites(){if(!user){favorites=[];renderFavorites();return}let {data}=await db.from('favorites').select('code_id').eq('user_id',user.id);favorites=(data||[]).map(x=>x.code_id);renderFavorites()}
 async function toggleFavorite(id){const localCode=codes.find(c=>String(c.id)===String(id)&&c.local_game_id);if(localCode){favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);try{localStorage.setItem('gtaHubLocalFavorites',JSON.stringify(favorites.filter(fid=>codes.some(c=>String(c.id)===String(fid)&&c.local_game_id))))}catch{}renderFavorites();renderCodes();toast('Cod salvat la favorite pe acest dispozitiv.');return}if(!db||!user){favorites.includes(id)?favorites=favorites.filter(x=>x!=id):favorites.push(id);renderFavorites();renderCodes();toast('Favorite actualizate local.');return}if(favorites.includes(id)){await db.from('favorites').delete().eq('user_id',user.id).eq('code_id',id);favorites=favorites.filter(x=>x!=id)}else{let {error}=await db.from('favorites').insert({user_id:user.id,code_id:id});if(error)return toast(error.message);favorites.push(id)}renderFavorites();renderCodes();toast('Favorite actualizate.')}
 function renderSimple(id,arr){$(id).innerHTML=arr.map(x=>`<article class="game-card"><h3>${esc(x.title)}</h3><p>${esc(x.description||x.content||'')}</p></article>`).join('')||'<p class="muted">Conținutul va apărea aici după ce administratorul îl adaugă.</p>'}
+function renderVehicles(){
+ const list=$('vehiclesList');
+ if(!list)return;
+ list.innerHTML=vehicles.map(v=>`<article class="game-card vehicle-card">
+  ${v.image_url?`<img class="vehicle-image" src="${esc(v.image_url)}" alt="${esc(v.title)}" loading="lazy" onerror="this.style.display='none'">`:''}
+  <h3>${esc(v.title)}</h3>
+  <p>${esc(v.description||'')}</p>
+ </article>`).join('')||'<p class="muted">Nu există vehicule disponibile momentan.</p>';
+}
+
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$(''+name+'View').classList.remove('hidden');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('sidebar').classList.add('closed');window.scrollTo(0,0)}
 document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 $('gamesSearch')?.addEventListener('input',renderGames);$('rockstarSearch')?.addEventListener('input',renderRockstarGames);
