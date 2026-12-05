@@ -87,3 +87,13 @@ Rulează `supabase-site-settings-fix.sql` în Supabase SQL Editor. Scriptul acor
 
 ### Player cinematic și favorite locale GTA V
 Playerul principal folosește redare automată mută, controale proprii doar pentru pornirea/oprirea sunetului și ascunde comenzile de pauză din interfața aplicației. Browserele și YouTube pot totuși afișa controale native sau pot bloca autoplay cu sunet. Codurile GTA V incluse local folosesc identificatori UUID compatibili și favoritele lor sunt păstrate local, fără inserare într-un rând Supabase inexistent. Meniul mobil pornește închis.
+
+
+## GTA AI (asistentul administratorului)
+1. Deployează funcția `supabase/functions/gta-ai/index.ts` în proiectul Supabase cu numele `gta-ai`.
+2. Adaugă secretul `OPENAI_API_KEY` în Supabase Edge Functions → Secrets. Nu pune cheia în `config.js` și nu o trimite în chat.
+3. Funcția verifică sesiunea și permite utilizarea numai contului `alexandrujoanta6@gmail.com`.
+4. În GTA HUB → Panou ADMIN → GTA AI, scrie ce joc vrei să adaugi. Verifică sursele și fișa propusă, apoi apasă „Adaugă jocul în GTA HUB”.
+5. Câmpul `platforms` este doar pentru afișare în propunere; schema actuală `games` salvează titlul, anul, descrierea și coperta. Platformele pot fi trecute în descriere până când adaugi o coloană dedicată.
+
+GTA AI folosește căutare web prin OpenAI și necesită un API key cu acces și buget configurat. AI-ul nu publică fără confirmarea administratorului.

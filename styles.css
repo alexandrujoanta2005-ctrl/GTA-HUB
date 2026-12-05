@@ -291,3 +291,18 @@ body{padding:0!important;margin:0!important;min-height:100dvh;overflow-x:hidden}
   display:flex!important;justify-content:center;flex-wrap:wrap;gap:8px;
 }
 .video-sound-controls button{white-space:nowrap}
+
+/* iPhone PWA: do not offset the fixed header twice; paint the status area dark */
+html,body{background:#090d18!important}
+@supports(padding:env(safe-area-inset-top)){
+ .top{top:0!important;height:calc(76px + env(safe-area-inset-top))!important;padding-top:env(safe-area-inset-top)!important}
+ .sidebar{top:calc(76px + env(safe-area-inset-top))!important}
+ main{padding-top:calc(98px + env(safe-area-inset-top))!important}
+}
+.top{transition:none!important}
+.top-right,.brand{min-width:0}
+.gta-ai-panel textarea,.gta-ai-panel input{display:block;width:100%;margin:8px 0 14px;background:#101a2b;color:#fff;border:1px solid #28364c;border-radius:10px;padding:13px;font:inherit}
+.gta-ai-panel label{display:block;color:#a9b5c8;font-size:13px;font-weight:700;margin:12px 0}
+.gta-ai-draft{margin-top:18px;padding:16px;border:1px solid #3c526e;border-radius:14px;background:#0d1627}
+.gta-ai-draft a{color:#a4f000;overflow-wrap:anywhere}
+.gta-ai-panel button:disabled{opacity:.55;cursor:wait}
