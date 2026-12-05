@@ -1,4 +1,4 @@
-const CACHE = "gta-hub-v6";
+const CACHE = "gta-hub-v7";
 const PREFIX = "gta-hub-";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./config.js", "./manifest.webmanifest", "./assets/pwa-192.png", "./assets/pwa-512.png", "./assets/apple-touch-icon.png"];
 

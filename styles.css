@@ -261,3 +261,33 @@ body{width:100%;min-height:100vh;min-height:100dvh;margin:0;overscroll-behavior-
 .video-wrap.cinematic-video video{object-fit:cover}
 .video-wrap.cinematic-video .video-sound-controls{z-index:8}
 .video-wrap.cinematic-video .video-controls{display:none!important}
+
+
+/* Final iPhone/PWA layout fix: dark status-area background and compact 16:9 video */
+html,body{background-color:#090d18!important;color-scheme:dark}
+html{background:#090d18!important}
+body{padding:0!important;margin:0!important;min-height:100dvh;overflow-x:hidden}
+@supports(padding:env(safe-area-inset-top)){
+  body{padding:0!important}
+  .top{top:env(safe-area-inset-top,0px);height:calc(76px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+  main{padding-top:calc(98px + env(safe-area-inset-top,0px))}
+}
+/* Keep the whole 16:9 video visible instead of zoom-cropping it */
+.video-wrap.cinematic-video{
+  width:100%;height:auto!important;min-height:0!important;
+  aspect-ratio:16/9;max-height:none;margin:8px 0 0;
+  border-radius:18px;background:#000;overflow:hidden;
+}
+.video-wrap.cinematic-video video,
+.video-wrap.cinematic-video iframe,
+.video-wrap.cinematic-video .home-youtube-frame{
+  position:absolute;inset:0;width:100%!important;height:100%!important;
+  min-height:0!important;object-fit:contain!important;
+}
+.video-wrap.cinematic-video .video-sound-controls{display:none!important}
+.video-sound-controls{
+  position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;
+  width:100%!important;max-width:100%!important;margin:10px auto 18px;
+  display:flex!important;justify-content:center;flex-wrap:wrap;gap:8px;
+}
+.video-sound-controls button{white-space:nowrap}
