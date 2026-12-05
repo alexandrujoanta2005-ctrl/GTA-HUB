@@ -97,3 +97,6 @@ Playerul principal folosește redare automată mută, controale proprii doar pen
 5. Câmpul `platforms` este doar pentru afișare în propunere; schema actuală `games` salvează titlul, anul, descrierea și coperta. Platformele pot fi trecute în descriere până când adaugi o coloană dedicată.
 
 GTA AI folosește căutare web prin OpenAI și necesită un API key cu acces și buget configurat. AI-ul nu publică fără confirmarea administratorului.
+
+### Golire secțiune Comenzi PC din ADMIN
+În ADMIN există acum fila „Comenzi PC”. Butonul „Golește complet secțiunea Comenzi PC” salvează lista goală în `site_settings` sub cheia `pc_controls_json`, iar pagina publică nu mai afișează comenzile. Operația NU șterge tabela `codes` și nu șterge cheat-urile sau alte date. Este necesar ca tabela `site_settings` să fie instalată și administratorul să aibă drept de scriere (configurația din `supabase-admin-upgrade.sql`).
