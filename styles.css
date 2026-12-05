@@ -306,3 +306,10 @@ html,body{background:#090d18!important}
 .gta-ai-draft{margin-top:18px;padding:16px;border:1px solid #3c526e;border-radius:14px;background:#0d1627}
 .gta-ai-draft a{color:#a4f000;overflow-wrap:anywhere}
 .gta-ai-panel button:disabled{opacity:.55;cursor:wait}
+
+
+/* Dynamic PC commands catalog */
+.controls-catalog-head{margin-top:28px}
+.controls-catalog-head h2{font-family:inherit;font-size:clamp(1.25rem,4vw,1.8rem);margin:0 0 8px}
+.pc-command-card{margin-bottom:14px}
+.pc-command-card .gta-code-box{margin-top:16px}
