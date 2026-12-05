@@ -507,3 +507,10 @@ body:has(#gtaGlobalBackgroundVideo.active)>.mobile-bottom-nav{z-index:20}
 
 .gta-game-cover-video{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .admin-cover-preview video,.admin-image-field video.admin-cover-preview{display:block;width:100%;max-width:520px;max-height:300px;object-fit:contain;background:#050914;border-radius:14px;margin-top:12px}
+
+/* GTA games: ensure uploaded cover is visible on the public card */
+.gta-game-art{isolation:isolate}
+.gta-game-art:before,.gta-game-art:after{pointer-events:none;z-index:0}
+.gta-game-art>.gta-game-cover{position:absolute!important;inset:0!important;z-index:1!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
+.gta-game-art>span,.gta-game-art>b{z-index:2!important}
+.gta-game-cover-video{pointer-events:none}
