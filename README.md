@@ -79,3 +79,7 @@ După fiecare publicare, înlocuiește fișierele din repository cu cele din arh
 
 ### Copertă joc din panoul ADMIN
 La adăugarea/editarea unui joc poți selecta o imagine din galerie prin câmpul de fișier sau poți lipi URL-ul imaginii în câmpul „URL copertă”. Imaginea aleasă se încarcă în bucket-ul Supabase Storage `gta-media` (folder `game-covers`), iar URL-ul public se salvează în `games.cover_url`. În browserele care permit clipboard image paste, poți lipi direct imaginea copiată în câmpul URL.
+
+
+### Reparare permisiuni YouTube / site_settings
+Rulează `supabase-site-settings-fix.sql` în Supabase SQL Editor. Scriptul acordă citire publică pentru setările site-ului și permite modificări doar contului administrator `alexandrujoanta6@gmail.com` prin RLS.

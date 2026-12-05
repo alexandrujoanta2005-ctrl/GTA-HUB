@@ -203,3 +203,16 @@ body{width:100%;min-height:100vh;min-height:100dvh;margin:0;overscroll-behavior-
 .admin-image-field{display:flex;flex-direction:column;gap:8px;margin:12px 0;color:var(--text,#fff)}
 .admin-image-field small{opacity:.75}
 .admin-cover-preview{display:block;width:min(100%,320px);max-height:190px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.2)}
+
+/* YouTube player: explicit responsive sizing and visible admin edit affordance */
+.video-wrap{position:relative;overflow:hidden;min-height:190px}
+.home-youtube-frame{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:190px;border:0;z-index:3;background:#05070d}
+.edit-home-video{z-index:8;top:12px;right:12px;pointer-events:auto}
+.youtube-playback-notice{display:none;position:absolute;z-index:6;left:12px;right:12px;bottom:12px;padding:8px 10px;border-radius:8px;background:#090d18df;color:#fff;font-size:12px}
+.youtube-playback-notice.visible{display:block}
+/* iOS standalone: reserve the safe area once and keep the navigation controls reachable */
+@media(display-mode:standalone){
+  .top{top:env(safe-area-inset-top,0px);height:76px;min-height:76px}
+  .sidebar{top:calc(76px + env(safe-area-inset-top,0px))}
+  main{padding-top:calc(92px + env(safe-area-inset-top,0px))}
+}
