@@ -195,26 +195,26 @@ function renderGames(){
  $('gamesCountLabel').textContent=`${rows.length} titluri și ediții`;
  const normalizedTitle=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const gtaCoverByTitle={
-  'grandtheftauto':'https://www.gtabase.com/igallery/gta3-covers/gta-3-cover-art-usa-1920.jpg',
-  'grandtheftautolondon1969':'https://www.gtabase.com/igallery/gta3-covers/gta-3-cover-art-usa-1920.jpg',
-  'grandtheftautolondon1961':'https://www.gtabase.com/igallery/gta3-covers/gta-3-cover-art-usa-1920.jpg',
-  'grandtheftauto2':'https://www.gtabase.com/igallery/gta3-covers/gta-3-cover-art-usa-1920.jpg',
-  'grandtheftautoiii':'https://www.gtabase.com/igallery/gta3-covers/gta-3-cover-art-usa-1920.jpg',
-  'grandtheftautovicecity':'https://www.gtabase.com/igallery/gta-vice-city-covers/gta-vicecity-cover-art-1920.jpg',
-  'grandtheftautosanandreas':'https://www.gtabase.com/igallery/gta-san-andreas-covers/gta-sanandreas-cover-art-1920.jpg',
-  'grandtheftautoadvance':'https://www.gtabase.com/igallery/gta-advance-covers/gta-advance-cover-art-1920.jpg',
-  'grandtheftautolibertycitystories':'https://www.gtabase.com/igallery/gta-liberty-city-stories-covers/gta-libertycitystories-cover-art-psp-1920.jpg',
-  'grandtheftautovicecitystories':'https://www.gtabase.com/igallery/gta-vice-city-stories-covers/gta-vicecitystories-cover-art-1920.jpg',
-  'grandtheftautoiv':'https://www.gtabase.com/igallery/gta4-covers/gta-iv-cover-art-1920.jpg',
-  'grandtheftautoivthelostanddamned':'https://www.gtabase.com/igallery/gta4-covers/gta-iv-tlad-cover-art-1920.jpg',
-  'grandtheftautochinatownwars':'https://www.gtabase.com/igallery/gta-chinatown-wars-covers/gta-chinatownwars-cover-art-1920.jpg',
-  'grandtheftautotheballadofgaytony':'https://www.gtabase.com/igallery/gta4-covers/gta-iv-tbogt-cover-art-1920.jpg',
-  'grandtheftautoepisodesfromlibertycity':'https://www.gtabase.com/igallery/gta4-covers/gta-iv-episodes-cover-art-1920.jpg',
+  'grandtheftauto':'https://www.grandtheftwiki.com/Special:Redirect/file/GTA1-Boxart.jpg',
+  'grandtheftautolondon1969':'https://www.grandtheftwiki.com/Special:Redirect/file/GTA_London_1969_Box_Art.jpg',
+  'grandtheftautolondon1961':'https://www.grandtheftwiki.com/Special:Redirect/file/GTA_London_1969_Box_Art.jpg',
+  'grandtheftauto2':'https://www.grandtheftwiki.com/Special:Redirect/file/GTA2-Boxart.jpg',
+  'grandtheftautoiii':'https://www.grandtheftwiki.com/Special:Redirect/file/GTAIII-Boxart.jpg',
+  'grandtheftautovicecity':'https://www.grandtheftwiki.com/Special:Redirect/file/GTAVC-Boxart.jpg',
+  'grandtheftautosanandreas':'https://www.grandtheftwiki.com/Special:Redirect/file/GTASA-Boxart.jpg',
+  'grandtheftautoadvance':'https://www.grandtheftwiki.com/Special:Redirect/file/GTAA-Boxart.jpg',
+  'grandtheftautolibertycitystories':'https://www.grandtheftwiki.com/Special:Redirect/file/GTALCS-Boxart.jpg',
+  'grandtheftautovicecitystories':'https://www.grandtheftwiki.com/Special:Redirect/file/GTAVCS-Boxart.jpg',
+  'grandtheftautoiv':'https://www.grandtheftwiki.com/Special:Redirect/file/GTAIV-Boxart.jpg',
+  'grandtheftautoivthelostanddamned':'https://www.grandtheftwiki.com/Special:Redirect/file/Tlad_boxart.JPG',
+  'grandtheftautochinatownwars':'https://www.grandtheftwiki.com/Special:Redirect/file/GTACW-Boxart.png',
+  'grandtheftautotheballadofgaytony':'https://www.grandtheftwiki.com/Special:Redirect/file/TBOGT-Boxart.jpg',
+  'grandtheftautoepisodesfromlibertycity':'https://www.grandtheftwiki.com/Special:Redirect/file/GTA-Complete-Edition.jpg',
   'grandtheftautov':'https://www.gtabase.com/igallery/501-600/GTA_V_Official_Cover_Art-524-1920.jpg',
-  'grandtheftautoonline':'https://www.gtabase.com/igallery/8501-8600/gta-online-standalone-cover-8583-1920.jpg',
-  'grandtheftautothetrilogythedefinitiveedition':'https://www.gtabase.com/igallery/gta3-covers/gta-3-cover-art-definitive-edition-1920.jpg',
-  'grandtheftautovi':'https://www.gtabase.com/igallery/gta-6-covers/gta-6-cover-art-official-1920.jpg'
- };
+  'grandtheftautoonline':'https://www.grandtheftwiki.com/Special:Redirect/file/GTAO-Boxart.jpg',
+  'grandtheftautothetrilogythedefinitiveedition':'https://www.grandtheftwiki.com/Special:Redirect/file/GTA_trilogy_mac.jpg',
+  'grandtheftautovi':'https://www.grandtheftwiki.com/Special:Redirect/file/GTAVI-Boxart.jpg'
+ };;
  const getCover=g=>g.cover_url||games.find(x=>normalizedTitle(x.title)===normalizedTitle(g.title)&&x.cover_url)?.cover_url||gtaCoverByTitle[normalizedTitle(g.title)]||'';
  const isVideo=u=>/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(String(u||''))||/\/video\//i.test(String(u||''));
  $('gamesGrid').innerHTML=rows.map(g=>{const cover=getCover(g);const media=cover?(isVideo(cover)?`<video class="gta-game-cover gta-game-cover-video" src="${esc(cover)}" autoplay muted loop playsinline preload="metadata"></video>`:`<img class="gta-game-cover" src="${esc(cover)}" alt="Copertă ${esc(g.title)}" loading="eager" onerror="this.classList.add('cover-load-failed')">`):'';return `<article class="game-card gta-game-tile admin-editable-card">${adminPencil("games",g.id)}<div class="gta-game-art gta-art-gta ${cover?'has-game-cover':''}">${media}<span>${esc(g.release_year||'GTA')}</span><b>${esc(g.title.replace(/^Grand Theft Auto:?\s*/i,'GTA '))}</b></div><div class="gta-game-info"><small>GRAND THEFT AUTO</small><h3>${esc(g.title)}</h3><p>${esc(g.description||'Explorează jocul, platformele și ghidurile disponibile.')}</p><div class="gta-game-bottom"><span>${esc(g.release_year||'')}</span><button class="game-open" data-game="${esc(g.id)}">Vezi detalii <b>→</b></button></div></div></article>`}).join('')||'<p class="muted">Nu am găsit jocuri pentru căutarea ta.</p>';
