@@ -514,3 +514,11 @@ body:has(#gtaGlobalBackgroundVideo.active)>.mobile-bottom-nav{z-index:20}
 .gta-game-art>.gta-game-cover{position:absolute!important;inset:0!important;z-index:1!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
 .gta-game-art>span,.gta-game-art>b{z-index:2!important}
 .gta-game-cover-video{pointer-events:none}
+
+/* Coperta GTA: media trebuie să fie deasupra decorului mov, sub titlu și an */
+.gta-game-art{isolation:isolate;position:relative;overflow:hidden}
+.gta-game-art:before,.gta-game-art:after{z-index:0!important;pointer-events:none}
+.gta-game-art>.gta-game-cover{position:absolute!important;inset:0!important;z-index:1!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;opacity:1!important;visibility:visible!important}
+.gta-game-art>span,.gta-game-art>b{position:relative!important;z-index:2!important}
+.gta-game-art.has-game-cover{background:#080b14!important}
+.gta-game-art>.gta-game-cover.cover-load-failed{display:none!important}
