@@ -306,3 +306,22 @@ html,body{background:#090d18!important}
 .gta-ai-draft{margin-top:18px;padding:16px;border:1px solid #3c526e;border-radius:14px;background:#0d1627}
 .gta-ai-draft a{color:#a4f000;overflow-wrap:anywhere}
 .gta-ai-panel button:disabled{opacity:.55;cursor:wait}
+
+
+/* Comenzi PC - interfață modernă în limba română */
+.pc-controls-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 14px}
+.pc-controls-toolbar input{flex:1;min-width:210px;padding:14px 16px;border:1px solid #33445f;border-radius:14px;background:#0b1424;color:#f4f7ff;font:inherit}
+.pc-controls-toolbar span{color:#a9b7cb;font-size:.92rem;font-weight:700}
+.pc-controls-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px;margin-bottom:8px}
+.pc-controls-tabs button{flex:0 0 auto;border:1px solid #33445f;border-radius:999px;background:#17243a;color:#dce6f5;padding:10px 15px;font:inherit;font-size:.9rem}
+.pc-controls-tabs button.active{background:#a6f000;color:#142000;border-color:#a6f000;font-weight:800}
+.pc-controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.pc-control-card{background:linear-gradient(145deg,#17243a,#101a2b);border:1px solid #30425d;border-radius:17px;padding:16px;box-shadow:0 8px 22px #0002;min-width:0}
+.pc-control-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.pc-control-card-top>span:first-child{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:#a6ef21;font-weight:800}
+.pc-control-key,.pc-control-secondary{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:7px 11px;border-radius:9px;background:#e8edf5;color:#111827;border:1px solid #aebbd0;box-shadow:0 3px 0 #8290a4;font-weight:900;font-size:.95rem}
+.pc-control-card h3{font-size:1.02rem;line-height:1.4;margin:0;color:#f4f7ff}
+.pc-control-card p{margin:12px 0 0;color:#aebbd0;font-size:.86rem}
+.pc-control-secondary{min-width:0;padding:4px 8px;font-size:.8rem}
+.pc-controls-note{margin-top:18px}
+@media(max-width:520px){.pc-controls-grid{grid-template-columns:1fr 1fr;gap:9px}.pc-control-card{padding:12px;border-radius:14px}.pc-control-card h3{font-size:.91rem}.pc-control-key{padding:6px 8px;min-width:32px;font-size:.85rem}.pc-controls-toolbar input{width:100%}}

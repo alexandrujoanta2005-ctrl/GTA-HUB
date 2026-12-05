@@ -101,7 +101,77 @@ async function loadAll(){
  renderGames();renderRockstarGames();renderCodes();renderFavorites();renderPcControls();renderSimple('vehiclesList',vehicles);renderSimple('tipsList',tips);fillGameFilter();
  if(isAdmin()&&tables[adminType])renderAdminRows();
 }
-function renderPcControls(){const host=$('pcControlsList');if(!host)return;if(!pcControls.length){host.innerHTML='<p class="muted">Nu există comenzi PC publicate momentan.</p>';return;}let current='';host.innerHTML=pcControls.map(c=>{const heading=c.category&&c.category!==current?(current=c.category,`<h3 class="pc-control-category">${esc(c.category)}</h3>`):'';const secondary=c.secondary?` <span class="muted">(secundar: ${esc(c.secondary)})</span>`:'';return `${heading}<p><b>${esc(c.key||'—')}</b> — ${esc(c.action)}${secondary}</p>`;}).join('')+'<p>Comenzile pot fi modificate din setările jocului.</p>';}
+const pcCategoryRo={
+ 'General':'Generale','Movement':'Mișcare','Combat':'Luptă','Weapons Select':'Selectarea armelor',
+ 'Vehicle General':'Comenzi generale vehicul','Cars / Bikes / Boats':'Mașini / Motociclete / Bărci',
+ 'Aircraft':'Aeronave','Submersibles':'Submersibile','Parachute':'Parașută',
+ 'Cellphone':'Telefon','GTA Online':'GTA Online','GTA Online Vehicles':'Vehicule GTA Online'
+};
+const pcActionRo={
+ 'Pause':'Pauză','Cycle Camera':'Schimbă perspectiva camerei','Radar Zoom / Multiplayer Information':'Zoom radar / informații multiplayer',
+ 'Toggle Special Ability':'Activează/dezactivează abilitatea specială','Character Selector':'Selector personaje',
+ 'Switch to Michael':'Schimbă la Michael','Switch to Franklin':'Schimbă la Franklin','Switch to Trevor':'Schimbă la Trevor',
+ 'Switch to GTA Online':'Intră în GTA Online','Interaction Menu':'Meniu de interacțiune','Start / Stop Recording':'Pornește/oprește înregistrarea',
+ 'Start / Stop Action Replay Recording':'Pornește/oprește reluarea acțiunii','Cancel Recording':'Anulează înregistrarea',
+ 'Rockstar Games Overlay':'Suprapunere Rockstar Games','Context Action':'Acțiune contextuală',
+ 'Move Forward':'Deplasare înainte','Move Back':'Deplasare înapoi','Move Left':'Deplasare la stânga','Move Right':'Deplasare la dreapta',
+ 'Sprint':'Alergare','Jump':'Săritură','Enter Vehicle':'Intră în vehicul','Stealth Mode':'Mod furișare','Look Behind (On Foot)':'Privește înapoi (pe jos)',
+ 'Aim Weapon / Lock-on':'Țintește arma / fixează ținta','Take Cover':'Adăpostește-te','Throw Grenade / Detonate Sticky Bombs':'Aruncă grenada / detonează bombele lipicioase',
+ 'Light Melee Attack':'Atac corp la corp ușor','Heavy Melee Attack':'Atac corp la corp puternic','Melee Dodge':'Evită atacul corp la corp',
+ 'Fire Weapon':'Trage cu arma','Reload':'Reîncarcă','Toggle Weapon Accessory':'Activează/dezactivează accesoriul armei',
+ 'Sniper / Camera Zoom In':'Mărește zoom-ul lunetei / camerei','Sniper / Camera Zoom Out':'Micșorează zoom-ul lunetei / camerei',
+ 'Accelerate':'Accelerează','Brake':'Frânează','Steer Left':'Virează la stânga','Steer Right':'Virează la dreapta',
+ 'Lean / Tilt Forward':'Înclină înainte','Lean / Tilt Backward':'Înclină înapoi','Fire Drive-by Weapon':'Trage cu arma din vehicul',
+ 'Aim Drive-by Weapon':'Țintește din vehicul','Handbrake':'Frână de mână','Horn':'Claxon','Bicycle Sprint':'Pedalează rapid',
+ 'Bicycle Front Brake':'Frâna din față a bicicletei','Override Driving Mouse Control (Hold)':'Preia controlul direcției cu mouse-ul (ține apăsat)',
+ 'Aircraft Throttle Up':'Accelerează aeronava','Aircraft Throttle Down':'Redu accelerația aeronavei','Aircraft Yaw Left':'Rotește aeronava la stânga',
+ 'Aircraft Yaw Right':'Rotește aeronava la dreapta','Aircraft Roll Left':'Înclină aeronava la stânga','Aircraft Roll Right':'Înclină aeronava la dreapta',
+ 'Aircraft Pitch Forward':'Înclină botul aeronavei în jos','Aircraft Pitch Back':'Ridică botul aeronavei','Aircraft Fire':'Trage cu arma aeronavei',
+ 'Aircraft Target Left':'Schimbă ținta la stânga','Aircraft Target Right':'Schimbă ținta la dreapta',
+ 'Landing Gear / VTOL Mode (Hold)':'Tren de aterizare / mod VTOL (ține apăsat)','Aircraft Grapple':'Cârligul aeronavei',
+ 'Toggle Aircraft Weapon Camera':'Schimbă camera armelor aeronavei','Override Aircraft Mouse Control (Hold)':'Preia controlul aeronavei cu mouse-ul (ține apăsat)',
+ 'Sub Throttle Up':'Accelerează submarinul','Sub Throttle Down':'Redu accelerația submarinului','Sub Hard Turn Left':'Viraj brusc la stânga',
+ 'Sub Hard Turn Right':'Viraj brusc la dreapta','Sub Turn Left':'Virează submarinul la stânga','Sub Turn Right':'Virează submarinul la dreapta',
+ 'Sub Pitch Forward':'Înclină submarinul înainte','Sub Pitch Back':'Înclină submarinul înapoi','Sub Ascend':'Urcă','Sub Descend':'Coboară',
+ 'Override Submersible Mouse Control (Hold)':'Preia controlul submarinului cu mouse-ul (ține apăsat)',
+ 'Parachute Pitch Forward':'Înclină parașuta înainte','Parachute Pitch Back':'Înclină parașuta înapoi','Parachute Turn Left':'Virează parașuta la stânga',
+ 'Parachute Turn Right':'Virează parașuta la dreapta','Parachute Deploy':'Deschide parașuta','Parachute Detach':'Detașează parașuta',
+ 'Parachute Brake Left':'Frânează la stânga','Parachute Brake Right':'Frânează la dreapta','Parachute Precision Control':'Control precis al parașutei',
+ 'Parachute Smoke':'Fum parașută','Use Phone':'Folosește telefonul','Phone Up':'Telefon: sus','Phone Down':'Telefon: jos',
+ 'Phone Left':'Telefon: stânga','Phone Right':'Telefon: dreapta','Phone Select':'Selectează','Phone Cancel':'Anulează',
+ 'Phone Option':'Opțiune telefon','Phone Special Option':'Opțiune specială telefon','Phone Scroll Forward':'Derulează înainte',
+ 'Phone Scroll Back':'Derulează înapoi','Change Mode (Camera)':'Schimbă modul camerei','Change Expression (Camera)':'Schimbă expresia (cameră)',
+ 'Toggle Grid (Camera)':'Afișează/ascunde grila camerei','Adjust Depth of Field (Camera)':'Reglează profunzimea câmpului',
+ 'Push to Talk':'Apasă pentru a vorbi','Point At':'Arată cu degetul','Drop Weapon':'Aruncă arma','Drop Ammunition':'Aruncă muniția',
+ 'Toggle Helmet Visor':'Deschide/închide viziera căștii','Eat Snack (In Weapon Wheel)':'Mănâncă o gustare (din roata armelor)',
+ 'Use Armor (In Weapon Wheel)':'Folosește armura (din roata armelor)',
+ 'Exit Vehicle':'Ieși din vehicul','Next Vehicle Weapon':'Următoarea armă a vehiculului','Previous Vehicle Weapon':'Arma precedentă a vehiculului',
+ 'Look Behind (In Vehicle)':'Privește înapoi (în vehicul)','Next Radio Station':'Postul radio următor','Previous Radio Station':'Postul radio precedent',
+ 'Next Custom Radio Track':'Piesa personalizată următoare','Previous Custom Radio Track':'Piesa personalizată precedentă',
+ 'Cinematic Camera':'Cameră cinematică','Radio Wheel':'Roata posturilor radio','Cinematic Slowmo':'Cameră lentă cinematică',
+ 'Duck':'Apleacă-te','Stunt Jump Slow Motion Speed Up':'Mărește viteza reluării în slow motion','Stunt Jump Slow Motion Speed Down':'Micșorează viteza reluării în slow motion',
+ 'Headlights / Seat / Special':'Faruri / scaun / funcție specială','Weapon Wheel':'Roata armelor','Next Weapon':'Arma următoare',
+ 'Previous Weapon':'Arma precedentă','Next Weapon in Slot':'Următoarea armă din categorie','Previous Weapon in Slot':'Arma precedentă din categorie',
+ 'Select Unarmed':'Selectează pumnii','Select Melee':'Selectează arma corp la corp','Select Shotgun':'Selectează pușca',
+ 'Select Heavy Weapon':'Selectează arma grea','Select Special Weapon':'Selectează arma specială','Select Pistol':'Selectează pistolul',
+ 'Select SMG':'Selectează pistolul-mitralieră','Select Assault Rifle':'Selectează pușca de asalt','Select Sniper Rifle':'Selectează pușca cu lunetă',
+ 'Lowrider Hydraulics Toggle':'Activează/dezactivează hidraulica Lowrider','Bike Melee Mode (Hold)':'Mod luptă pe motocicletă (ține apăsat)',
+ 'Bike Melee Hit Left':'Lovește spre stânga de pe motocicletă','Bike Melee Hit Right':'Lovește spre dreapta de pe motocicletă',
+ 'Deploy Special Bike Wings':'Deschide aripile motocicletei speciale','Special Vehicle Transform':'Transformă vehiculul special',
+ 'Deploy Special Car Parachute':'Deschide parașuta mașinii speciale','Special Car Jump':'Saltul mașinii speciale',
+ 'Special Car Rocket Boost':'Propulsie turbo a mașinii speciale','Shift Gear Up':'Schimbă într-o treaptă superioară',
+ 'Shift Gear Down':'Schimbă într-o treaptă inferioară','Special Aircraft Rocket Boost':'Propulsie turbo a aeronavei speciale',
+ 'Toggle Aircraft Bombing Mode':'Activează/dezactivează modul de bombardament','Deploy Aircraft Countermeasures':'Lansează contramăsurile aeronavei'
+};
+function renderPcControls(){
+ const host=$('pcControlsList');if(!host)return;
+ if(!pcControls.length){host.innerHTML='<p class="muted">Nu există comenzi PC publicate momentan.</p>';return;}
+ const categories=[...new Set(pcControls.map(c=>c.category||'General'))];
+ host.innerHTML=`<div class="pc-controls-toolbar"><input id="pcControlsSearch" type="search" placeholder="🔎 Caută o comandă sau o tastă..."><span id="pcControlsCount">${pcControls.length} comenzi</span></div><div class="pc-controls-tabs" id="pcControlsTabs"><button class="active" data-cat="all">Toate</button>${categories.map(c=>`<button data-cat="${esc(c)}">${esc(pcCategoryRo[c]||c)}</button>`).join('')}</div><div class="pc-controls-grid" id="pcControlsGrid"></div><p class="muted pc-controls-note">Tastele afișate sunt comenzile implicite pentru GTA V pe PC. Le poți modifica din setările jocului.</p>`;
+ const search=$('pcControlsSearch'),grid=$('pcControlsGrid'),count=$('pcControlsCount'),tabs=$('pcControlsTabs');let active='all';
+ function paint(){const q=search.value.trim().toLocaleLowerCase('ro');const rows=pcControls.filter(c=>(active==='all'||c.category===active)&&`${pcActionRo[c.action]||c.action} ${c.action} ${c.key} ${c.secondary||''} ${pcCategoryRo[c.category]||c.category}`.toLocaleLowerCase('ro').includes(q));count.textContent=`${rows.length} din ${pcControls.length} comenzi`;grid.innerHTML=rows.map(c=>`<article class="pc-control-card"><div class="pc-control-card-top"><span>${esc(pcCategoryRo[c.category]||c.category||'Generale')}</span><span class="pc-control-key">${esc(c.key||'—')}</span></div><h3>${esc(pcActionRo[c.action]||c.action)}</h3>${c.secondary?`<p>Tastă secundară: <b class="pc-control-secondary">${esc(c.secondary)}</b></p>`:''}</article>`).join('')||'<p class="muted">Nu am găsit comenzi. Încearcă alt termen.</p>';}
+ search.addEventListener('input',paint);tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.cat;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));paint();}));paint();
+}
 function renderGames(){
  const q=($('gamesSearch')?.value||'').toLowerCase();
  const rows=games.filter(g=>`${g.title} ${g.release_year||''} ${g.description||''}`.toLowerCase().includes(q));
