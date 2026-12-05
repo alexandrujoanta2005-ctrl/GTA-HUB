@@ -522,3 +522,8 @@ body:has(#gtaGlobalBackgroundVideo.active)>.mobile-bottom-nav{z-index:20}
 .gta-game-art>span,.gta-game-art>b{position:relative!important;z-index:2!important}
 .gta-game-art.has-game-cover{background:#080b14!important}
 .gta-game-art>.gta-game-cover.cover-load-failed{display:none!important}
+
+.gta-games-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,auto);gap:12px;align-items:center}
+.gta-games-toolbar #gamesCountLabel{grid-column:1/-1}
+.gta-games-toolbar select{min-height:54px;width:100%;padding:0 14px;border:1px solid var(--line,#29384f);border-radius:14px;background:var(--panel,#101b2d);color:var(--text,#f4f6fb);font:inherit}
+@media(max-width:620px){.gta-games-toolbar{grid-template-columns:1fr}.gta-games-toolbar #gamesCountLabel{grid-column:auto}.gta-games-toolbar select{min-height:52px}}

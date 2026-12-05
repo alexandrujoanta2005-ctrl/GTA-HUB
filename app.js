@@ -180,6 +180,9 @@ function bindCardPencils(){document.querySelectorAll('[data-card-edit]').forEach
 function renderGames(){
  const q=($('gamesSearch')?.value||'').toLowerCase();
  const rows=games.filter(g=>`${g.title} ${g.release_year||''} ${g.description||''}`.toLowerCase().includes(q));
+ const sortMode=$('gamesSort')?.value||'year-desc';
+ const yearOf=g=>{const m=String(g.release_year||'').match(/(?:19|20)\d{2}/);return m?Number(m[0]):0};
+ rows.sort((a,b)=>sortMode==='name-asc'?String(a.title).localeCompare(String(b.title),'ro'):sortMode==='name-desc'?String(b.title).localeCompare(String(a.title),'ro'):sortMode==='year-asc'?(yearOf(a)-yearOf(b))||String(a.title).localeCompare(String(b.title),'ro'):(yearOf(b)-yearOf(a))||String(a.title).localeCompare(String(b.title),'ro'));
  $('gamesCountLabel').textContent=`${rows.length} titluri și ediții`;
  const normalizedTitle=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const getCover=g=>g.cover_url||games.find(x=>normalizedTitle(x.title)===normalizedTitle(g.title)&&x.cover_url)?.cover_url||'';
@@ -262,7 +265,7 @@ function renderVehicles(){
 function showView(name){const target=$(name+'View');if(!target){toast('Secțiunea nu este disponibilă momentan.');return;}document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));target.classList.remove('hidden');document.querySelectorAll('.nav-item,.mobile-nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('sidebar')?.classList.add('closed');window.scrollTo(0,0)}
 document.querySelectorAll('.nav-item[data-view],.mobile-nav-item[data-view]').forEach(b=>b.onclick=()=>{const target=b.dataset.view;if(!$(target+'View')){toast('Secțiunea nu este disponibilă momentan.');return;}showView(target);document.querySelectorAll('.mobile-nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===target));});
 
-$('gamesSearch')?.addEventListener('input',renderGames);$('rockstarSearch')?.addEventListener('input',renderRockstarGames);
+$('gamesSearch')?.addEventListener('input',renderGames);$('gamesSort')?.addEventListener('change',renderGames);$('rockstarSearch')?.addEventListener('input',renderRockstarGames);
 $('backToGames')?.addEventListener('click',()=>showView('games'));
 $('storyModeTab')?.addEventListener('click',()=>{detailMode='story';setDetailMode()});
 $('onlineModeTab')?.addEventListener('click',()=>{detailMode='online';setDetailMode()});

@@ -1,0 +1,99 @@
+{
+  "games": [
+    {
+      "title": "Grand Theft Auto",
+      "release_year": "1997",
+      "description": "Primul joc al seriei GTA, cu acțiune în Liberty City, San Andreas și Vice City."
+    },
+    {
+      "title": "Grand Theft Auto: London 1969",
+      "release_year": "1999",
+      "description": "Pachet de expansiune GTA plasat în Londra anului 1969."
+    },
+    {
+      "title": "Grand Theft Auto: London 1961",
+      "release_year": "1999",
+      "description": "Pachet suplimentar gratuit pentru GTA, plasat în Londra anului 1961."
+    },
+    {
+      "title": "Grand Theft Auto 2",
+      "release_year": "1999",
+      "description": "Al doilea joc principal al seriei, într-un oraș futurist."
+    },
+    {
+      "title": "Grand Theft Auto III",
+      "release_year": "2001",
+      "description": "Primul GTA tridimensional din universul 3D, plasat în Liberty City."
+    },
+    {
+      "title": "Grand Theft Auto: Vice City",
+      "release_year": "2002",
+      "description": "Aventură în Vice City, inspirată de atmosfera anilor 1980."
+    },
+    {
+      "title": "Grand Theft Auto: San Andreas",
+      "release_year": "2004",
+      "description": "Aventură în statul San Andreas, cu Carl Johnson."
+    },
+    {
+      "title": "Grand Theft Auto Advance",
+      "release_year": "2004",
+      "description": "Joc portabil GTA pentru Game Boy Advance."
+    },
+    {
+      "title": "Grand Theft Auto: Liberty City Stories",
+      "release_year": "2005",
+      "description": "Joc portabil GTA cu Toni Cipriani, plasat în Liberty City."
+    },
+    {
+      "title": "Grand Theft Auto: Vice City Stories",
+      "release_year": "2006",
+      "description": "Joc GTA portabil plasat în Vice City în 1984."
+    },
+    {
+      "title": "Grand Theft Auto IV",
+      "release_year": "2008",
+      "description": "Povestea lui Niko Bellic în Liberty City."
+    },
+    {
+      "title": "Grand Theft Auto IV: The Lost and Damned",
+      "release_year": "2009",
+      "description": "Episod de expansiune GTA IV, cu Johnny Klebitz."
+    },
+    {
+      "title": "Grand Theft Auto: Chinatown Wars",
+      "release_year": "2009",
+      "description": "Joc GTA portabil cu Huang Lee."
+    },
+    {
+      "title": "Grand Theft Auto: The Ballad of Gay Tony",
+      "release_year": "2009",
+      "description": "Episod de expansiune GTA IV, cu Luis Lopez."
+    },
+    {
+      "title": "Grand Theft Auto: Episodes from Liberty City",
+      "release_year": "2009",
+      "description": "Colecție care include The Lost and Damned și The Ballad of Gay Tony."
+    },
+    {
+      "title": "Grand Theft Auto V",
+      "release_year": "2013",
+      "description": "Povestea lui Michael, Franklin și Trevor în Los Santos și Blaine County."
+    },
+    {
+      "title": "Grand Theft Auto Online",
+      "release_year": "2013",
+      "description": "Lumea online GTA, cu personaje și activități create de jucători."
+    },
+    {
+      "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+      "release_year": "2021",
+      "description": "Colecție remasterizată cu GTA III, Vice City și San Andreas."
+    },
+    {
+      "title": "Grand Theft Auto VI",
+      "release_year": "2026",
+      "description": "Noul joc principal GTA, plasat în statul Leonida și Vice City."
+    }
+  ]
+}
