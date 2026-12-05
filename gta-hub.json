@@ -1,0 +1,898 @@
+{
+  "pc_controls": [
+    {
+      "category": "General",
+      "action": "Pause",
+      "key": "P",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Cycle Camera",
+      "key": "V",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Radar Zoom / Multiplayer Information",
+      "key": "Z",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Toggle Special Ability",
+      "key": "Caps Lock",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Character Selector",
+      "key": "Left Alt",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Switch to Michael",
+      "key": "F5",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Switch to Franklin",
+      "key": "F6",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Switch to Trevor",
+      "key": "F7",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Switch to GTA Online",
+      "key": "F8",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Interaction Menu",
+      "key": "M",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Start / Stop Recording",
+      "key": "F1",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Start / Stop Action Replay Recording",
+      "key": "F2",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Cancel Recording",
+      "key": "F3",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Rockstar Games Overlay",
+      "key": "Home",
+      "secondary": ""
+    },
+    {
+      "category": "General",
+      "action": "Context Action",
+      "key": "E",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Move Forward",
+      "key": "W",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Move Back",
+      "key": "S",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Move Left",
+      "key": "A",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Move Right",
+      "key": "D",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Sprint",
+      "key": "Left Shift",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Jump",
+      "key": "Space",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Enter Vehicle",
+      "key": "F",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Stealth Mode",
+      "key": "Left Ctrl",
+      "secondary": ""
+    },
+    {
+      "category": "Movement",
+      "action": "Look Behind (On Foot)",
+      "key": "C",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Aim Weapon / Lock-on",
+      "key": "Right Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Take Cover",
+      "key": "Q",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Throw Grenade / Detonate Sticky Bombs",
+      "key": "G",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Light Melee Attack",
+      "key": "R",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Heavy Melee Attack",
+      "key": "Q",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Melee Dodge",
+      "key": "Space",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Fire Weapon",
+      "key": "Left Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Reload",
+      "key": "R",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Toggle Weapon Accessory",
+      "key": "E",
+      "secondary": ""
+    },
+    {
+      "category": "Combat",
+      "action": "Sniper / Camera Zoom In",
+      "key": "Mouse Wheel Up",
+      "secondary": "["
+    },
+    {
+      "category": "Combat",
+      "action": "Sniper / Camera Zoom Out",
+      "key": "Mouse Wheel Down",
+      "secondary": "]"
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Weapon Wheel",
+      "key": "Tab",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Next Weapon",
+      "key": "Mouse Wheel Up",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Previous Weapon",
+      "key": "Mouse Wheel Down",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Next Weapon in Slot",
+      "key": "Mouse Wheel Up",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Previous Weapon in Slot",
+      "key": "Mouse Wheel Down",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select Unarmed",
+      "key": "1",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select Melee",
+      "key": "2",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select Shotgun",
+      "key": "3",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select Heavy Weapon",
+      "key": "4",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select Special Weapon",
+      "key": "5",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select Pistol",
+      "key": "6",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select SMG",
+      "key": "7",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select Assault Rifle",
+      "key": "8",
+      "secondary": ""
+    },
+    {
+      "category": "Weapons Select",
+      "action": "Select Sniper Rifle",
+      "key": "9",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Exit Vehicle",
+      "key": "F",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Next Vehicle Weapon",
+      "key": "Mouse Wheel Up",
+      "secondary": "Tab"
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Previous Vehicle Weapon",
+      "key": "[",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Look Behind (In Vehicle)",
+      "key": "C",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Next Radio Station",
+      "key": "=",
+      "secondary": "Mouse Wheel Up"
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Previous Radio Station",
+      "key": "-",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Next Custom Radio Track",
+      "key": "]",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Previous Custom Radio Track",
+      "key": "[",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Cinematic Camera",
+      "key": "B",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Radio Wheel",
+      "key": "Q",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Cinematic Slowmo",
+      "key": "L",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Duck",
+      "key": "X",
+      "secondary": ""
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Stunt Jump Slow Motion Speed Up",
+      "key": "Mouse Wheel Up",
+      "secondary": "Page Up"
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Stunt Jump Slow Motion Speed Down",
+      "key": "Mouse Wheel Down",
+      "secondary": "Page Down"
+    },
+    {
+      "category": "Vehicle General",
+      "action": "Headlights / Seat / Special",
+      "key": "H",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Accelerate",
+      "key": "W",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Brake",
+      "key": "S",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Steer Left",
+      "key": "A",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Steer Right",
+      "key": "D",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Lean / Tilt Forward",
+      "key": "Left Shift",
+      "secondary": "Num 8"
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Lean / Tilt Backward",
+      "key": "Left Ctrl",
+      "secondary": "Num 5"
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Fire Drive-by Weapon",
+      "key": "Left Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Aim Drive-by Weapon",
+      "key": "Right Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Handbrake",
+      "key": "Space",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Horn",
+      "key": "E",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Bicycle Sprint",
+      "key": "Caps Lock",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Bicycle Front Brake",
+      "key": "Q",
+      "secondary": ""
+    },
+    {
+      "category": "Cars / Bikes / Boats",
+      "action": "Override Driving Mouse Control (Hold)",
+      "key": "Right Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Throttle Up",
+      "key": "W",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Throttle Down",
+      "key": "S",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Yaw Left",
+      "key": "A",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Yaw Right",
+      "key": "D",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Roll Left",
+      "key": "Num 4",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Roll Right",
+      "key": "Num 6",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Pitch Forward",
+      "key": "Num 8",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Pitch Back",
+      "key": "Num 5",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Fire",
+      "key": "Space",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Target Left",
+      "key": "Num 7",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Target Right",
+      "key": "Num 9",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Landing Gear / VTOL Mode (Hold)",
+      "key": "G",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Aircraft Grapple",
+      "key": "E",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Toggle Aircraft Weapon Camera",
+      "key": "Insert",
+      "secondary": ""
+    },
+    {
+      "category": "Aircraft",
+      "action": "Override Aircraft Mouse Control (Hold)",
+      "key": "Right Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Throttle Up",
+      "key": "W",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Throttle Down",
+      "key": "S",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Hard Turn Left",
+      "key": "A",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Hard Turn Right",
+      "key": "D",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Turn Left",
+      "key": "Num 4",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Turn Right",
+      "key": "Num 6",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Pitch Forward",
+      "key": "Num 8",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Pitch Back",
+      "key": "Num 5",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Ascend",
+      "key": "Left Shift",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Sub Descend",
+      "key": "Left Ctrl",
+      "secondary": ""
+    },
+    {
+      "category": "Submersibles",
+      "action": "Override Submersible Mouse Control (Hold)",
+      "key": "Right Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Pitch Forward",
+      "key": "W",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Pitch Back",
+      "key": "S",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Turn Left",
+      "key": "A",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Turn Right",
+      "key": "D",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Deploy",
+      "key": "Left Mouse Button",
+      "secondary": "F"
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Detach",
+      "key": "F",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Brake Left",
+      "key": "Q",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Brake Right",
+      "key": "E",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Precision Control",
+      "key": "Left Shift",
+      "secondary": ""
+    },
+    {
+      "category": "Parachute",
+      "action": "Parachute Smoke",
+      "key": "X",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Use Phone",
+      "key": "Mouse Middle Button",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Up",
+      "key": "Up Arrow",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Down",
+      "key": "Down Arrow",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Left",
+      "key": "Left Arrow",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Right",
+      "key": "Right Arrow",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Select",
+      "key": "Enter",
+      "secondary": "Mouse Left Button"
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Cancel",
+      "key": "Backspace",
+      "secondary": "Mouse Right Button"
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Option",
+      "key": "Delete",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Special Option",
+      "key": "Mouse Wheel Button",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Scroll Forward",
+      "key": "Mouse Wheel Up",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Phone Scroll Back",
+      "key": "Mouse Wheel Down",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Change Mode (Camera)",
+      "key": "Mouse Middle Button",
+      "secondary": "E"
+    },
+    {
+      "category": "Cellphone",
+      "action": "Change Expression (Camera)",
+      "key": "X",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Toggle Grid (Camera)",
+      "key": "G",
+      "secondary": ""
+    },
+    {
+      "category": "Cellphone",
+      "action": "Adjust Depth of Field (Camera)",
+      "key": "F",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online",
+      "action": "Push to Talk",
+      "key": "N",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online",
+      "action": "Point At",
+      "key": "B",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online",
+      "action": "Drop Weapon",
+      "key": "F9",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online",
+      "action": "Drop Ammunition",
+      "key": "F10",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online",
+      "action": "Toggle Helmet Visor",
+      "key": "F11",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online",
+      "action": "Eat Snack (In Weapon Wheel)",
+      "key": "C",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online",
+      "action": "Use Armor (In Weapon Wheel)",
+      "key": "V",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Lowrider Hydraulics Toggle",
+      "key": "X",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Bike Melee Mode (Hold)",
+      "key": "X",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Bike Melee Hit Left",
+      "key": "Left Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Bike Melee Hit Right",
+      "key": "Right Mouse Button",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Deploy Special Bike Wings",
+      "key": "X",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Special Vehicle Transform",
+      "key": "X",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Deploy Special Car Parachute",
+      "key": "Space",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Special Car Jump",
+      "key": "E",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Special Car Rocket Boost",
+      "key": "E",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Shift Gear Up",
+      "key": "Right Shift",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Shift Gear Down",
+      "key": "Right Ctrl",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Special Aircraft Rocket Boost",
+      "key": "Left Shift",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Toggle Aircraft Bombing Mode",
+      "key": "E",
+      "secondary": ""
+    },
+    {
+      "category": "GTA Online Vehicles",
+      "action": "Deploy Aircraft Countermeasures",
+      "key": "E",
+      "secondary": ""
+    }
+  ]
+}
