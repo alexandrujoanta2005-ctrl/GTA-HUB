@@ -83,3 +83,7 @@ La adăugarea/editarea unui joc poți selecta o imagine din galerie prin câmpul
 
 ### Reparare permisiuni YouTube / site_settings
 Rulează `supabase-site-settings-fix.sql` în Supabase SQL Editor. Scriptul acordă citire publică pentru setările site-ului și permite modificări doar contului administrator `alexandrujoanta6@gmail.com` prin RLS.
+
+
+### Player cinematic și favorite locale GTA V
+Playerul principal folosește redare automată mută, controale proprii doar pentru pornirea/oprirea sunetului și ascunde comenzile de pauză din interfața aplicației. Browserele și YouTube pot totuși afișa controale native sau pot bloca autoplay cu sunet. Codurile GTA V incluse local folosesc identificatori UUID compatibili și favoritele lor sunt păstrate local, fără inserare într-un rând Supabase inexistent. Meniul mobil pornește închis.
