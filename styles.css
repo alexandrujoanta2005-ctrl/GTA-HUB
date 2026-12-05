@@ -504,3 +504,6 @@ body:has(#gtaGlobalBackgroundVideo.active)>.mobile-bottom-nav{z-index:20}
  body.has-custom-background{background-position:center center!important;background-attachment:scroll!important}
  #gtaGlobalBackgroundVideo{object-position:center center!important}
 }
+
+.gta-game-cover-video{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.admin-cover-preview video,.admin-image-field video.admin-cover-preview{display:block;width:100%;max-width:520px;max-height:300px;object-fit:contain;background:#050914;border-radius:14px;margin-top:12px}
