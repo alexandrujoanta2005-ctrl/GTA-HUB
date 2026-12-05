@@ -457,3 +457,50 @@ body.has-custom-background>*:not(#gtaGlobalBackgroundVideo):not(#customSplashScr
 #gtaGlobalBackgroundVideo{position:fixed!important;inset:0!important;z-index:0!important;width:100vw!important;height:100vh!important;object-fit:cover!important;opacity:.32!important;pointer-events:none!important;display:none}
 #gtaGlobalBackgroundVideo.active{display:block!important}
 body.has-custom-background #mobileBottomNav,body.has-custom-background .mobile-bottom-nav{z-index:9990}
+
+/* FIX: fundalul personalizat rămâne în spatele întregii aplicații */
+html{min-height:100%;background:#070b14}
+body.has-custom-background{
+  min-height:100vh;
+  background-color:#070b14!important;
+  background-image:linear-gradient(rgba(5,9,18,.58),rgba(5,9,18,.62)),var(--gta-user-background)!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  isolation:isolate;
+}
+body.has-custom-background::before{content:none!important;display:none!important}
+#gtaGlobalBackgroundVideo{
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:.38!important;
+  display:none;
+  pointer-events:none!important;
+}
+#gtaGlobalBackgroundVideo.active{display:block!important}
+body:has(#gtaGlobalBackgroundVideo.active){background-image:linear-gradient(rgba(5,9,18,.58),rgba(5,9,18,.62))!important}
+body:has(#gtaGlobalBackgroundVideo.active)>header,
+body:has(#gtaGlobalBackgroundVideo.active)>main,
+body:has(#gtaGlobalBackgroundVideo.active)>footer,
+body:has(#gtaGlobalBackgroundVideo.active)>.sidebar,
+body:has(#gtaGlobalBackgroundVideo.active)>.mobile-bottom-nav,
+body:has(#gtaGlobalBackgroundVideo.active)>#toast,
+body:has(#gtaGlobalBackgroundVideo.active)>#pwaUpdateNotice{
+  position:relative;
+  z-index:2;
+}
+body:has(#gtaGlobalBackgroundVideo.active)>header,
+body:has(#gtaGlobalBackgroundVideo.active)>.sidebar,
+body:has(#gtaGlobalBackgroundVideo.active)>.mobile-bottom-nav{z-index:20}
+@media(max-width:700px){
+ body.has-custom-background{background-position:center center!important;background-attachment:scroll!important}
+ #gtaGlobalBackgroundVideo{object-position:center center!important}
+}
