@@ -443,3 +443,9 @@ body[data-accent="orange"] .primary-btn,body[data-accent="orange"] .mobile-nav-i
 #gtaGlobalBackgroundVideo{position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;object-fit:cover;opacity:.24;pointer-events:none;display:none}
 #gtaGlobalBackgroundVideo.active{display:block}
 body.has-custom-background{background-image:linear-gradient(rgba(5,9,18,.82),rgba(5,9,18,.88)),var(--gta-user-background)}
+
+.theme-own-background{margin-top:20px;padding-top:16px;border-top:1px solid #34445e}
+.theme-own-background input[type=file]{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid #34445e;border-radius:12px;background:#0b1423;color:#f5f7fb}
+.theme-own-background .settings-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+.settings-persist-note{padding:10px 12px;border-left:3px solid #a5f000;background:rgba(165,240,0,.07);border-radius:8px;font-size:13px!important}
