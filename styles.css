@@ -527,3 +527,8 @@ body:has(#gtaGlobalBackgroundVideo.active)>.mobile-bottom-nav{z-index:20}
 .gta-games-toolbar #gamesCountLabel{grid-column:1/-1}
 .gta-games-toolbar select{min-height:54px;width:100%;padding:0 14px;border:1px solid var(--line,#29384f);border-radius:14px;background:var(--panel,#101b2d);color:var(--text,#f4f6fb);font:inherit}
 @media(max-width:620px){.gta-games-toolbar{grid-template-columns:1fr}.gta-games-toolbar #gamesCountLabel{grid-column:auto}.gta-games-toolbar select{min-height:52px}}
+
+/* GTA HUB per-game media gallery and quick admin actions */
+.admin-quick-add{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 18px}
+.game-add-code{position:absolute;z-index:4;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--green,#a4f000);background:#07101deF;color:var(--green,#a4f000);font-size:26px;font-weight:900;cursor:pointer}
+.detail-media-gallery{margin:24px 0}.detail-media-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.detail-media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:12px}.detail-media-item{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #303747;border-radius:14px;background:#0d111c}.detail-media-item img,.detail-game-video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#05070d}.detail-media-upload{padding:16px;border:1px solid #39465b;border-radius:14px;margin:14px 0}.detail-media-upload label{display:flex;flex-direction:column;gap:7px;margin:10px 0}.detail-media-upload input{padding:10px;border-radius:8px;background:#111522;color:white;border:1px solid #39465b}

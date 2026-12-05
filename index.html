@@ -54,7 +54,7 @@
  <section id="gameDetailView" class="view hidden">
   <button id="backToGames" class="secondary-btn">← Înapoi la jocuri</button>
   <div class="page-head game-detail-head"><div class="eyebrow" id="detailEyebrow">GRAND THEFT AUTO</div><h1 id="detailTitle">GRAND THEFT AUTO V</h1><p id="detailDescription">Coduri, platforme și ghiduri.</p></div>
-  <div id="detailPlatforms" class="detail-platforms"></div>
+  <div id="detailPlatforms" class="detail-platforms"></div><section id="detailMediaGallery" class="detail-media-gallery"></section><div id="detailMediaUpload" class="detail-media-upload hidden"></div>
   <div class="mode-switch"><button id="storyModeTab" class="active">▣ Story Mode</button><button id="onlineModeTab">◎ GTA Online <span>URMEAZĂ</span></button></div>
   <div id="detailStoryContent">
    <div class="detail-codes-heading"><h2>▯ Cheat code și telefon</h2><p>Chat code: pe PC apasă tasta ~ și scrie codul. Telefon: deschide telefonul din joc și formează numărul (toate platformele). Apasă pe un cod ca să-l copiezi.</p></div>
@@ -147,7 +147,7 @@
   </div>
 </section>
 <section id="adminView" class="view hidden"><div class="page-head"><div class="eyebrow">ACCES RESTRICȚIONAT</div><h1>PANOU <span>ADMIN</span></h1><p>Adaugă și gestionează jocuri, coduri, ghiduri și vehicule. Datele sunt salvate în Supabase.</p></div>
-  <div class="admin-tabs"><button data-admin="games">Jocuri</button><button data-admin="codes">Coduri</button><button data-admin="guides">Ghiduri</button><button data-admin="rockstar" type="button">Rockstar Games</button><button data-admin="vehicles">Vehicule</button><button data-admin="tips">Sfaturi</button><button data-admin="media">Media & video</button><button data-admin="import">Import ZIP</button><button data-admin="ai">GTA AI</button><button data-admin="pc-controls">Comenzi PC</button></div>
+  <div class="admin-quick-add"><button type="button" id="quickAddGame" class="primary-btn">＋ Adaugă GTA</button><button type="button" id="quickAddCode" class="secondary-btn">＋ Adaugă cod</button><button type="button" id="quickAddGuide" class="secondary-btn">＋ Ghid</button><button type="button" id="quickAddVehicle" class="secondary-btn">＋ Vehicul</button><button type="button" id="quickAddTip" class="secondary-btn">＋ Sfat</button></div><div class="admin-tabs"><button data-admin="games">Jocuri</button><button data-admin="codes">Coduri</button><button data-admin="guides">Ghiduri</button><button data-admin="rockstar" type="button">Rockstar Games</button><button data-admin="vehicles">Vehicule</button><button data-admin="tips">Sfaturi</button><button data-admin="media">Media & video</button><button data-admin="import">Import ZIP</button><button data-admin="ai">GTA AI</button><button data-admin="pc-controls">Comenzi PC</button></div>
   <form id="adminForm" class="admin-form"><div id="adminFields"></div><div class="admin-form-actions"><button class="primary-btn" id="adminSaveBtn">Salvează în Supabase</button><button class="secondary-btn hidden" type="button" id="adminCancelEdit">Anulează editarea</button></div></form><div id="adminRows"></div>
  </section>
 </main>
