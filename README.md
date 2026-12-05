@@ -75,3 +75,7 @@ Notă: importul ZIP adaugă înregistrări noi; nu șterge și nu suprascrie aut
 ## Actualizări automate PWA
 Service Worker-ul verifică o versiune nouă când aplicația este deschisă și când revine în prim-plan. Dacă există o versiune nouă, afișează butonul „Actualizează”. La apăsare, activează noul Service Worker și reîncarcă pagina. Nu este necesară dezinstalarea pictogramei PWA.
 După fiecare publicare, înlocuiește fișierele din repository cu cele din arhiva nouă. Pe iPhone, comportamentul actualizărilor poate depinde de iOS și de modul în care este instalată aplicația web.
+
+
+### Copertă joc din panoul ADMIN
+La adăugarea/editarea unui joc poți selecta o imagine din galerie prin câmpul de fișier sau poți lipi URL-ul imaginii în câmpul „URL copertă”. Imaginea aleasă se încarcă în bucket-ul Supabase Storage `gta-media` (folder `game-covers`), iar URL-ul public se salvează în `games.cover_url`. În browserele care permit clipboard image paste, poți lipi direct imaginea copiată în câmpul URL.
