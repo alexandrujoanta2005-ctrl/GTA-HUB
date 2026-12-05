@@ -360,3 +360,35 @@ html,body{background:#090d18!important}
 .image-search-result.selected{outline:2px solid #a5f000}
 .image-credit{grid-column:1/-1;font-size:12px;color:#aab7ca}
 .image-credit a{color:#a5f000}
+
+/* Bara de navigare fixă în partea de jos, optimizată pentru mobil */
+.mobile-bottom-nav{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .mobile-bottom-nav{position:fixed;z-index:9990;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(7,12,23,.97);border-top:1px solid #29364d;box-shadow:0 -8px 28px rgba(0,0,0,.32);backdrop-filter:blur(16px)}
+ .mobile-nav-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 1px;border:0;border-radius:10px;background:transparent;color:#aab5c7;font:600 10px/1.15 system-ui,sans-serif;cursor:pointer}
+ .mobile-nav-item .mobile-nav-icon{font-size:19px;line-height:1.15}
+ .mobile-nav-item.active{color:#a5f000;background:rgba(165,240,0,.08)}
+ .mobile-nav-item:focus-visible{outline:2px solid #a5f000;outline-offset:1px}
+}
+.gta-ai-landing{text-align:center;padding:28px 20px}
+.gta-ai-symbol{font-size:42px;color:#a5f000;margin-bottom:8px}
+@media(min-width:761px){.mobile-bottom-nav{display:none!important}}
+
+/* Profil utilizator cu fotografia Google */
+.account-pro-trigger{display:inline-flex;align-items:center;gap:9px}
+.top-account-avatar{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;border:2px solid #a5f000;background:#172338;color:#a5f000;font-size:19px;flex:0 0 34px}
+.top-account-avatar img,.account-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.account-avatar{overflow:hidden;position:relative;border:3px solid #a5f000;box-shadow:0 0 0 5px rgba(165,240,0,.10),0 10px 28px rgba(0,0,0,.28)}
+.account-avatar .avatar-fallback,.top-account-avatar .avatar-fallback{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
+.account-avatar img{border-radius:50%}
+/* Panou Admin cu aspect premium */
+#adminView .page-head{padding:24px;border:1px solid #263750;border-radius:20px;background:radial-gradient(ellipse at top right,rgba(165,240,0,.10),transparent 42%),linear-gradient(145deg,#111d30,#0b1220);box-shadow:0 14px 36px rgba(0,0,0,.22)}
+#adminView .admin-tabs{display:flex;gap:9px;overflow-x:auto;padding:12px 2px 16px;scrollbar-width:thin}
+#adminView .admin-tabs button{flex:0 0 auto;border:1px solid #2b3b55;border-radius:12px;padding:11px 15px;background:#121e31;color:#cbd5e1;font-weight:700;transition:.18s}
+#adminView .admin-tabs button.active{background:#a5f000;color:#10190b;border-color:#a5f000;box-shadow:0 5px 18px rgba(165,240,0,.18)}
+#adminView .admin-form,#adminView .admin-tool-card,#adminView #adminRows>.code-card,#adminView #adminRows>.game-card{border:1px solid #2a3a53;border-radius:18px;background:linear-gradient(145deg,#121f33,#0d1626);box-shadow:0 12px 30px rgba(0,0,0,.20);padding:18px;margin:12px 0}
+#adminView input,#adminView textarea,#adminView select{border:1px solid #34445e;border-radius:12px;background:#0b1423;color:#f4f7fb;padding:13px}
+#adminView .admin-form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#adminView .primary-btn{box-shadow:0 7px 18px rgba(165,240,0,.16)}
+@media(max-width:760px){.top-account-avatar{width:32px;height:32px;flex-basis:32px}#adminView .page-head{padding:18px}#adminView .admin-form,#adminView .admin-tool-card{padding:14px}}

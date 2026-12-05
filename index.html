@@ -16,7 +16,7 @@
   <div id="progressText" class="progress-text">0%</div>
  </div>
 </div>
-<header class="top"><button id="menuBtn" class="icon-btn" aria-label="Deschide meniul">☰</button><a class="brand" href="#"><b>GTA</b><span>HUB</span><small>LOS SANTOS, FĂRĂ LIMITE.</small></a><div class="top-right"><span class="mode">● STORY MODE</span><button id="accountBtn" class="account">♙ <span>Contul meu</span></button></div></header>
+<header class="top"><button id="menuBtn" class="icon-btn" aria-label="Deschide meniul">☰</button><a class="brand" href="#"><b>GTA</b><span>HUB</span><small>LOS SANTOS, FĂRĂ LIMITE.</small></a><div class="top-right"><span class="mode">● STORY MODE</span><button id="accountBtn" class="account account-pro-trigger" aria-label="Contul meu"><span class="top-account-avatar" id="topAccountAvatar">♙</span><span>Contul meu</span></button></div></header>
 <aside id="sidebar" class="sidebar closed">
  <div class="side-label">EXPLORARE</div>
  <button class="nav-item active" data-view="home">▦ <span>Panou principal</span></button>
@@ -88,6 +88,7 @@
  </section>
  <section id="favoritesView" class="view hidden"><div class="page-head"><h1>FAVORITELE <span>MELE</span></h1><p>Codurile salvate în contul tău.</p></div><div id="favoritesList" class="code-list"></div></section>
  <section id="howtoView" class="view hidden"><div class="page-head"><h1>CUM INTRODUCI <span>CODURILE</span></h1></div><div class="info-panel"><h3>PC</h3><p>În Story Mode, deschide consola cu tasta ~ (dacă jocul permite) sau introdu codul prin telefonul din joc. Metoda depinde de titlu și platformă.</p><h3>PlayStation / Xbox</h3><p>Introdu combinația de butoane în timpul jocului, fără să fii în meniul de pauză. Unele coduri dezactivează trofeele/achievement-urile pentru sesiunea curentă.</p></div></section>
+ <section id="gtaAiView" class="view hidden"><div class="page-head"><div class="eyebrow">GTA HUB · ASISTENT</div><h1>GTA <span>AI</span></h1><p>Asistentul GTA HUB pentru informații, jocuri, coduri și ghiduri.</p></div><div class="info-panel gta-ai-landing"><div class="gta-ai-symbol">✦</div><h2>Asistent GTA</h2><p>Poți explora jocurile, codurile și comenzile PC din GTA HUB. Funcțiile de administrare și editare sunt disponibile administratorului în panoul Admin.</p><button class="primary-btn" type="button" id="gtaAiOpenAdmin">Deschide instrumentele Admin</button></div></section>
  <section id="controlsView" class="view hidden"><div class="page-head"><h1>COMENZI <span>PC</span></h1></div><div id="pcControlsList" class="info-panel"></div></section>
  <section id="vehiclesView" class="view hidden"><div class="page-head"><h1>VEHICULE <span>DISPONIBILE</span></h1></div><button id="addVehicleQuickBtn" class="primary-btn hidden" type="button">＋ Adaugă vehicul</button><div id="vehiclesList" class="cards"></div></section>
  <section id="tipsView" class="view hidden"><div class="page-head"><h1>SFATURI ȘI <span>TRUCURI</span></h1></div><div id="tipsList" class="cards"></div></section>
@@ -116,11 +117,20 @@
    </article>
   </div>
  </section>
- <section id="accountView" class="view hidden"><div class="page-head"><div class="eyebrow">GTA HUB · PLAYER PROFILE</div><h1>CONTUL <span>MEU</span></h1><p>Profilul tău, favoritele și accesul la instrumentele de administrare.</p></div><div class="account-pro"><div class="account-avatar">♙</div><div class="account-details"><div class="eyebrow">PROFIL GTA HUB</div><h2 id="accountName">Vizitator</h2><p id="accountStatus">Nu ești conectat.</p><span id="accountRole" class="role-chip">MOD VIZITATOR</span></div><div class="account-actions"><button id="googleBtn" class="primary-btn">◎ Continuă cu Google</button><button id="signOutBtn" class="secondary-btn hidden">Deconectare</button><button class="secondary-btn" id="accountFavoritesBtn">☆ Favoritele mele</button><button class="primary-btn hidden" id="adminDashboardBtn">⚙ Deschide panoul ADMIN</button></div></div><div class="account-benefits"><article><b>01</b><h3>Favorite sincronizate</h3><p>Salvează codurile preferate în contul tău.</p></article><article><b>02</b><h3>Acces administrator</h3><p>Administrarea este disponibilă contului autorizat.</p></article><article><b>03</b><h3>GTA HUB oriunde</h3><p>Folosește aplicația de pe telefon sau calculator.</p></article></div></section>
+ <section id="accountView" class="view hidden"><div class="page-head"><div class="eyebrow">GTA HUB · PLAYER PROFILE</div><h1>CONTUL <span>MEU</span></h1><p>Profilul tău, favoritele și accesul la instrumentele de administrare.</p></div><div class="account-pro"><div class="account-avatar" id="profileAvatar"><span class="avatar-fallback">♙</span></div><div class="account-details"><div class="eyebrow">PROFIL GTA HUB</div><h2 id="accountName">Vizitator</h2><p id="accountStatus">Nu ești conectat.</p><span id="accountRole" class="role-chip">MOD VIZITATOR</span></div><div class="account-actions"><button id="googleBtn" class="primary-btn">◎ Continuă cu Google</button><button id="signOutBtn" class="secondary-btn hidden">Deconectare</button><button class="secondary-btn" id="accountFavoritesBtn">☆ Favoritele mele</button><button class="primary-btn hidden" id="adminDashboardBtn">⚙ Deschide panoul ADMIN</button></div></div><div class="account-benefits"><article><b>01</b><h3>Favorite sincronizate</h3><p>Salvează codurile preferate în contul tău.</p></article><article><b>02</b><h3>Acces administrator</h3><p>Administrarea este disponibilă contului autorizat.</p></article><article><b>03</b><h3>GTA HUB oriunde</h3><p>Folosește aplicația de pe telefon sau calculator.</p></article></div></section>
  <section id="adminView" class="view hidden"><div class="page-head"><div class="eyebrow">ACCES RESTRICȚIONAT</div><h1>PANOU <span>ADMIN</span></h1><p>Adaugă și gestionează jocuri, coduri, ghiduri și vehicule. Datele sunt salvate în Supabase.</p></div>
   <div class="admin-tabs"><button data-admin="games">Jocuri</button><button data-admin="codes">Coduri</button><button data-admin="guides">Ghiduri</button><button data-admin="rockstar" type="button">Rockstar Games</button><button data-admin="vehicles">Vehicule</button><button data-admin="tips">Sfaturi</button><button data-admin="media">Media & video</button><button data-admin="import">Import ZIP</button><button data-admin="ai">GTA AI</button><button data-admin="pc-controls">Comenzi PC</button></div>
   <form id="adminForm" class="admin-form"><div id="adminFields"></div><div class="admin-form-actions"><button class="primary-btn" id="adminSaveBtn">Salvează în Supabase</button><button class="secondary-btn hidden" type="button" id="adminCancelEdit">Anulează editarea</button></div></form><div id="adminRows"></div>
  </section>
 </main>
 <footer><b>GTA<span>HUB</span></b><p>Creat de Alexandru Joantă · Proiect fan-made, neafiliat Rockstar Games.</p></footer>
-<div id="toast" role="status"></div><script type="module" src="app.js"></script></body></html>
+<div id="toast" role="status"></div><script type="module" src="app.js"></script>
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigare principală">
+  <button class="mobile-nav-item active" type="button" data-view="home"><span class="mobile-nav-icon">⌂</span><span>Acasă</span></button>
+  <button class="mobile-nav-item" type="button" data-view="games"><span class="mobile-nav-icon">🎮</span><span>Jocuri GTA</span></button>
+  <button class="mobile-nav-item" type="button" data-view="rockstar"><span class="mobile-nav-icon">★</span><span>Rockstar Games</span></button>
+  <button class="mobile-nav-item" type="button" data-view="controls"><span class="mobile-nav-icon">⌨</span><span>Comenzi PC</span></button>
+  <button class="mobile-nav-item" type="button" data-view="gta-ai"><span class="mobile-nav-icon">✦</span><span>GTA AI</span></button>
+</nav>
+
+</body></html>
