@@ -184,7 +184,11 @@ function bindCardPencils(){document.querySelectorAll('[data-card-edit]').forEach
 
 function renderGames(){
  const q=($('gamesSearch')?.value||'').toLowerCase();
- const rows=games.filter(g=>`${g.title} ${g.release_year||''} ${g.description||''}`.toLowerCase().includes(q));
+ const normalizedGameTitle=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const canonicalGameTitle=v=>{const n=normalizedGameTitle(v);if(['grandtheftauto5','gta5','grandtheftautov'].includes(n))return 'grandtheftautov';if(['grandtheftauto6','gta6','grandtheftautovi'].includes(n))return 'grandtheftautovi';return n;};
+ const uniqueGames=new Map();
+ games.forEach(g=>{const k=canonicalGameTitle(g.title);const prev=uniqueGames.get(k);if(!prev||(!prev.cover_url&&g.cover_url)||(!prev.description&&g.description))uniqueGames.set(k,g);});
+ const rows=[...uniqueGames.values()].filter(g=>`${g.title} ${g.release_year||''} ${g.description||''}`.toLowerCase().includes(q));
  const sortMode=$('gamesSort')?.value||'year-desc';
  const yearOf=g=>{const m=String(g.release_year||'').match(/(?:19|20)\d{2}/);return m?Number(m[0]):0};
  rows.sort((a,b)=>sortMode==='name-asc'?String(a.title).localeCompare(String(b.title),'ro'):sortMode==='name-desc'?String(b.title).localeCompare(String(a.title),'ro'):sortMode==='year-asc'?(yearOf(a)-yearOf(b))||String(a.title).localeCompare(String(b.title),'ro'):(yearOf(b)-yearOf(a))||String(a.title).localeCompare(String(b.title),'ro'));
