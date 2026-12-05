@@ -499,8 +499,9 @@ function applySavedAppearance(){
   const font=localStorage.getItem('gtaHubFont')||'system';
   const fonts={system:'system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',arial:'Arial,sans-serif',verdana:'Verdana,sans-serif',trebuchet:'"Trebuchet MS",sans-serif',georgia:'Georgia,serif',mono:'ui-monospace,SFMono-Regular,monospace'};
   document.documentElement.style.setProperty('--gta-user-font',fonts[font]||fonts.system);
-  const bg=localStorage.getItem('gtaHubBackground');if(bg)document.body.classList.add('has-custom-background');else document.body.classList.remove('has-custom-background');
-  document.documentElement.style.setProperty('--gta-user-background',bg?`url("${bg}")`:'none');
+  const bg=localStorage.getItem('gtaHubBackground')||localStorage.getItem('gtaHubThemeWallpaper');if(bg)document.body.classList.add('has-custom-background');else document.body.classList.remove('has-custom-background');
+  document.documentElement.style.setProperty('--gta-user-background',bg&&localStorage.getItem('gtaHubBackgroundKind')!=='video'?`url("${bg}")`:'none');
+  let bgVideo=document.getElementById('gtaGlobalBackgroundVideo');if(localStorage.getItem('gtaHubBackgroundKind')==='video'&&bg){if(!bgVideo){bgVideo=document.createElement('video');bgVideo.id='gtaGlobalBackgroundVideo';bgVideo.muted=true;bgVideo.loop=true;bgVideo.autoplay=true;bgVideo.playsInline=true;document.body.prepend(bgVideo)}bgVideo.src=bg;bgVideo.play().catch(()=>{});bgVideo.classList.add('active')}else if(bgVideo){bgVideo.pause();bgVideo.remove()}
   const hero=localStorage.getItem('gtaHubHomeHero');if(hero){const wrap=$('homeView')?.querySelector('.video-wrap');if(wrap){wrap.style.backgroundImage=`linear-gradient(90deg,rgba(5,9,18,.30),rgba(5,9,18,.10)),url("${hero}")`;wrap.style.backgroundSize='cover';wrap.style.backgroundPosition='center';const video=$('introVideo');if(video)video.style.opacity='0';const fallback=wrap.querySelector('.video-fallback');if(fallback)fallback.style.display='none';}}
   const sel=$('appFontSelect');if(sel)sel.value=font;
  }catch(e){console.warn('Setări vizuale indisponibile',e)}
@@ -511,13 +512,13 @@ function imageToCompactData(file){
 function bindSettings(){
  $('openSettingsBtn')?.addEventListener('click',()=>{showView('settings');applySavedAppearance()});
  $('appFontSelect')?.addEventListener('change',e=>{localStorage.setItem('gtaHubFont',e.target.value);applySavedAppearance();toast('Fontul a fost schimbat.')});
- $('appBackgroundFile')?.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{$('appBackgroundPreview').src=await imageToCompactData(f);$('appBackgroundPreview').classList.remove('hidden')}catch(err){toast(err.message)}});
- $('applyBackgroundBtn')?.addEventListener('click',async()=>{const f=$('appBackgroundFile')?.files?.[0];if(!f)return toast('Alege mai întâi o fotografie din galerie.');try{localStorage.setItem('gtaHubBackground',await imageToCompactData(f));applySavedAppearance();toast('Fundalul a fost aplicat pe acest dispozitiv.')}catch(e){toast(e.message)}});
- $('removeBackgroundBtn')?.addEventListener('click',()=>{localStorage.removeItem('gtaHubBackground');$('appBackgroundPreview')?.classList.add('hidden');applySavedAppearance();toast('Fundalul a fost resetat.')});
+ $('appBackgroundFile')?.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.type.startsWith('video/')){const v=$('appBackgroundVideoPreview');v.src=URL.createObjectURL(f);v.classList.remove('hidden');$('appBackgroundPreview').classList.add('hidden')}else{$('appBackgroundPreview').src=await imageToCompactData(f);$('appBackgroundPreview').classList.remove('hidden');$('appBackgroundVideoPreview').classList.add('hidden')}}catch(err){toast(err.message)}});
+ $('applyBackgroundBtn')?.addEventListener('click',async()=>{const f=$('appBackgroundFile')?.files?.[0];if(!f)return toast('Alege o fotografie sau un videoclip din galerie.');try{let url;if(f.type.startsWith('video/')){url=await uploadToMedia(f,'app-backgrounds');localStorage.setItem('gtaHubBackgroundKind','video')}else{url=await imageToCompactData(f);localStorage.setItem('gtaHubBackgroundKind','image')}localStorage.setItem('gtaHubBackground',url);localStorage.removeItem('gtaHubThemeWallpaper');applySavedAppearance();toast('Fundalul a fost aplicat.')}catch(e){toast('Nu am putut salva fundalul: '+e.message)}});
+ $('removeBackgroundBtn')?.addEventListener('click',()=>{localStorage.removeItem('gtaHubBackground');localStorage.removeItem('gtaHubBackgroundKind');localStorage.removeItem('gtaHubThemeWallpaper');$('appBackgroundPreview')?.classList.add('hidden');$('appBackgroundVideoPreview')?.classList.add('hidden');applySavedAppearance();toast('Fundalul a fost resetat.')});
  $('homeHeroFile')?.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{$('homeHeroPreview').src=await imageToCompactData(f);$('homeHeroPreview').classList.remove('hidden')}catch(err){toast(err.message)}});
  $('applyHomeHeroBtn')?.addEventListener('click',async()=>{const f=$('homeHeroFile')?.files?.[0];if(!f)return toast('Alege o fotografie pentru prima pagină.');try{localStorage.setItem('gtaHubHomeHero',await imageToCompactData(f));applySavedAppearance();toast('Fotografia primei pagini a fost schimbată.')}catch(e){toast(e.message)}});
  $('removeHomeHeroBtn')?.addEventListener('click',()=>{localStorage.removeItem('gtaHubHomeHero');const wrap=$('homeView')?.querySelector('.video-wrap');if(wrap){wrap.style.backgroundImage='';const v=$('introVideo');if(v)v.style.opacity='';const fb=wrap.querySelector('.video-fallback');if(fb)fb.style.display=''}applySavedAppearance();toast('Fotografia principală a fost resetată.')});
- $('resetAppearanceBtn')?.addEventListener('click',()=>{['gtaHubFont','gtaHubBackground','gtaHubHomeHero'].forEach(k=>localStorage.removeItem(k));applySavedAppearance();toast('Setările vizuale au fost resetate.')});
+ $('resetAppearanceBtn')?.addEventListener('click',()=>{['gtaHubFont','gtaHubBackground','gtaHubBackgroundKind','gtaHubThemeWallpaper','gtaHubHomeHero'].forEach(k=>localStorage.removeItem(k));applySavedAppearance();toast('Setările vizuale au fost resetate.')});
  applySavedAppearance();
 }
 
@@ -544,6 +545,8 @@ function showCustomSplash(){
  screen.classList.remove('hidden');sessionStorage.setItem('gtaHubSplashSeen','1');
 }
 function bindAdvancedSettings(){
+ document.querySelectorAll('.theme-wallpaper').forEach(btn=>btn.addEventListener('click',()=>{localStorage.setItem('gtaHubThemeWallpaper',btn.dataset.themeBg);localStorage.removeItem('gtaHubBackground');localStorage.removeItem('gtaHubBackgroundKind');applySavedAppearance();document.querySelectorAll('.theme-wallpaper').forEach(x=>x.classList.toggle('selected',x===btn));toast('Fundalul '+btn.innerText.trim()+' a fost aplicat.')}));
+
  const $id=id=>document.getElementById(id);
  $id('appThemeSelect').value=localStorage.getItem('gtaHubTheme')||'dark';$id('appAccentSelect').value=localStorage.getItem('gtaHubAccent')||'lime';
  $id('appThemeSelect').onchange=e=>{localStorage.setItem('gtaHubTheme',e.target.value);applyThemeSettings()};
