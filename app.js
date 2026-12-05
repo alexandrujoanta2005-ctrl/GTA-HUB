@@ -199,7 +199,9 @@ function youtubeEmbedUrl(raw){try{const u=new URL(raw);let id='';if(u.hostname.i
 function bindMediaTools(){$('saveYoutubeVideo')?.addEventListener('click',async()=>{const raw=$('youtubeVideoUrl').value.trim();const embed=youtubeEmbedUrl(raw);if(!embed)return toast('Link YouTube invalid. Copiază linkul unui videoclip.');try{$('youtubeVideoStatus').textContent='Se salvează...';let {error}=await db.from('site_settings').upsert({key:'home_youtube_url',value:raw,updated_at:new Date().toISOString()},{onConflict:'key'});if(error)throw error;await db.from('site_settings').delete().eq('key','home_video_url');applyYoutubeVideo(raw);$('youtubeVideoStatus').textContent='Link YouTube salvat și publicat.';toast('Videoclipul principal a fost schimbat.')}catch(e){$('youtubeVideoStatus').textContent=e.message;toast(e.message)}});$('uploadHomeVideo')?.addEventListener('click',async()=>{let f=$('homeVideoFile').files[0];if(!f)return toast('Alege un fișier video.');if(f.size>50*1024*1024)return toast('Video-ul trebuie să aibă maximum 50 MB.');try{$('videoUploadStatus').textContent='Se încarcă...';let url=await uploadToMedia(f,'home');let {error}=await db.from('site_settings').upsert({key:'home_video_url',value:url,updated_at:new Date().toISOString()},{onConflict:'key'});if(error)throw error;applyHomeVideo(url);$('videoUploadStatus').textContent='Video publicat cu succes.';toast('Video-ul de pe ecranul principal a fost schimbat.')}catch(e){$('videoUploadStatus').textContent=e.message;toast(e.message)}});$('uploadMedia')?.addEventListener('click',async()=>{let f=$('mediaFile').files[0];if(!f)return toast('Alege o imagine.');try{$('uploadedMediaUrl').value='Se încarcă...';$('uploadedMediaUrl').value=await uploadToMedia(f,'images');toast('Imagine încărcată.')}catch(e){$('uploadedMediaUrl').value='';toast(e.message)}})}
 function youtubeCommand(command){const frame=$('homeYoutubeFrame');if(!frame?.contentWindow)return;frame.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), '*')}
 function setVideoSound(enabled){const frame=$('homeYoutubeFrame'),video=$('introVideo');if(frame&&!frame.classList.contains('hidden'))youtubeCommand(enabled?'unMute':'mute');if(video){video.muted=!enabled;video.play().catch(()=>{})}const on=$('soundOnBtn'),off=$('soundOffBtn');on?.classList.toggle('active',enabled);off?.classList.toggle('active',!enabled)}
-function applyYoutubeVideo(raw){const frame=$('homeYoutubeFrame'),video=$('introVideo');const embed=youtubeEmbedUrl(raw);if(!frame||!embed){console.warn('Link YouTube invalid sau playerul lipsește');return}frame.onload=()=>{frame.dataset.loaded='1'};frame.onerror=()=>{const status=$('youtubePlaybackNotice');if(status)status.textContent='Videoclipul nu poate fi încărcat. Verifică dacă permite încorporarea pe alte site-uri.'};frame.src=embed.replace('controls=0','controls=0&enablejsapi=1&origin='+encodeURIComponent(location.origin));frame.classList.remove('hidden');video?.classList.add('hidden');document.querySelector('.video-controls')?.classList.add('hidden');document.querySelector('.video-sound-controls')?.classList.remove('hidden');document.querySelector('.video-fallback')?.classList.add('hidden');setVideoSound(false);let notice=$('youtubePlaybackNotice');if(!notice){notice=document.createElement('div');notice.id='youtubePlaybackNotice';notice.className='youtube-playback-notice';frame.parentElement?.appendChild(notice)}notice.textContent='';notice.classList.remove('visible')}
+function fitYoutubeFrame(){const wrap=document.querySelector('.video-wrap.cinematic-video'),frame=$('homeYoutubeFrame');if(!wrap||!frame||frame.classList.contains('hidden'))return;const r=wrap.getBoundingClientRect();if(!r.width||!r.height)return;const w=Math.max(r.width,r.height*16/9),h=Math.max(r.height,r.width*9/16);frame.style.width=`${w}px`;frame.style.height=`${h}px`;frame.style.left=`${(r.width-w)/2}px`;frame.style.top=`${(r.height-h)/2}px`;frame.style.right='auto';frame.style.bottom='auto';}
+window.addEventListener('resize',fitYoutubeFrame,{passive:true});window.addEventListener('orientationchange',()=>setTimeout(fitYoutubeFrame,180));
+function applyYoutubeVideo(raw){const frame=$('homeYoutubeFrame'),video=$('introVideo');const embed=youtubeEmbedUrl(raw);if(!frame||!embed){console.warn('Link YouTube invalid sau playerul lipsește');return}frame.onload=()=>{frame.dataset.loaded='1'};frame.onerror=()=>{const status=$('youtubePlaybackNotice');if(status)status.textContent='Videoclipul nu poate fi încărcat. Verifică dacă permite încorporarea pe alte site-uri.'};frame.src=embed.replace('controls=0','controls=0&enablejsapi=1&origin='+encodeURIComponent(location.origin));frame.classList.remove('hidden');video?.classList.add('hidden');requestAnimationFrame(fitYoutubeFrame);setTimeout(fitYoutubeFrame,250);document.querySelector('.video-controls')?.classList.add('hidden');document.querySelector('.video-sound-controls')?.classList.remove('hidden');document.querySelector('.video-fallback')?.classList.add('hidden');setVideoSound(false);let notice=$('youtubePlaybackNotice');if(!notice){notice=document.createElement('div');notice.id='youtubePlaybackNotice';notice.className='youtube-playback-notice';frame.parentElement?.appendChild(notice)}notice.textContent='';notice.classList.remove('visible')}
 function applyHomeVideo(url){let v=$('introVideo'),frame=$('homeYoutubeFrame');if(!v||!url)return;frame?.classList.add('hidden');if(frame)frame.src='';v.classList.remove('hidden');document.querySelector('.video-controls')?.classList.add('hidden');document.querySelector('.video-sound-controls')?.classList.remove('hidden');v.src=url;v.muted=true;v.load();v.play().catch(()=>{});document.querySelector('.video-fallback')?.classList.add('hidden');setVideoSound(false)}
 async function loadHomeVideo(){if(!db)return;let {data:yt}=await db.from('site_settings').select('value').eq('key','home_youtube_url').maybeSingle();if(yt?.value){applyYoutubeVideo(yt.value);return}let {data}=await db.from('site_settings').select('value').eq('key','home_video_url').maybeSingle();if(data?.value)applyHomeVideo(data.value)}
 $('editHomeVideoBtn')?.addEventListener('click',()=>{if(!isAdmin())return;showView('admin');renderAdminForm('media')});
@@ -307,8 +309,40 @@ if ('serviceWorker' in navigator) {
       // Ask the browser to check GitHub Pages for a newly published version.
       registration.update().catch(() => {});
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') registration.update().catch(() => {});
+        if (document.visibilityState === 'visible') {
+          registration.update().catch(() => {});
+          checkPublishedFiles();
+        }
       });
+      // GitHub Pages may publish app.js/styles.css without changing the service worker.
+      // Compare published assets periodically so an open PWA can still show an update notice.
+      let publishedBaseline = null;
+      async function readPublishedFingerprint() {
+        const paths = ['./index.html', './app.js', './styles.css'];
+        const parts = await Promise.all(paths.map(async path => {
+          const response = await fetch(path + '?_gta_check=' + Date.now(), {cache: 'no-store'});
+          if (!response.ok) throw new Error('Asset check failed');
+          return await response.text();
+        }));
+        return parts.join('\n--GTA-ASSET--\n');
+      }
+      async function checkPublishedFiles() {
+        try {
+          const current = await readPublishedFingerprint();
+          if (publishedBaseline === null) publishedBaseline = current;
+          else if (current !== publishedBaseline) {
+            if (notice) {
+              notice.style.display = 'flex';
+              const message = notice.querySelector('[data-update-message]');
+              if (message) message.textContent = 'GTA HUB are o versiune nouă. Actualizează aplicația.';
+            }
+          }
+        } catch (error) { /* Offline: keep the current app usable. */ }
+      }
+      await checkPublishedFiles();
+      setInterval(() => {
+        if (document.visibilityState === 'visible') checkPublishedFiles();
+      }, 60000);
     } catch (error) {
       console.warn('PWA update check failed:', error);
     }

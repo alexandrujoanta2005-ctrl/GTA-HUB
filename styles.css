@@ -235,3 +235,29 @@ body{width:100%;min-height:100vh;min-height:100dvh;margin:0;overscroll-behavior-
 }
 
 @media(min-width:851px){.sidebar.closed{transform:translateX(0)}}
+
+
+/* Full-screen GTA HUB launch screen: logo, creator credit and progress only */
+#splash{
+ position:fixed;inset:0;min-height:100vh;min-height:100dvh;width:100vw;
+ z-index:100000;display:grid;place-items:center;overflow:hidden;
+ padding:env(safe-area-inset-top) 22px env(safe-area-inset-bottom);
+ background:radial-gradient(ellipse at 18% 18%,rgba(125,190,0,.62) 0%,rgba(74,112,0,.34) 24%,transparent 53%),linear-gradient(145deg,#050708 0%,#030405 55%,#090a10 100%);
+ text-align:center;transition:opacity .55s ease,visibility .55s ease;
+}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-content{width:min(100%,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.splash-icon{width:clamp(132px,30vw,190px);height:clamp(132px,30vw,190px);object-fit:cover;border-radius:26%;box-shadow:0 0 34px rgba(150,255,0,.24);margin-bottom:26px}
+.splash-title{font:900 clamp(42px,10vw,64px)/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:1px;color:#f4f6fb;margin:0}
+.splash-title span{color:#a4f000}
+.splash-credit{font:600 clamp(14px,4vw,19px)/1.4 Inter,system-ui,sans-serif;color:#92939e;letter-spacing:.5px;margin:22px 0 26px}
+.progress-track{width:100%;height:14px;border-radius:999px;background:#222329;overflow:hidden;box-shadow:inset 0 1px 3px #000}
+.progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#9bea00,#c3ff25);box-shadow:0 0 14px #a4f00088;transition:width .16s linear}
+.progress-text{font:800 17px Inter,system-ui,sans-serif;color:#a4f000;margin-top:24px}
+
+/* Fill the complete cinematic player area with the video; crop, never letterbox */
+.video-wrap.cinematic-video{position:relative;overflow:hidden;background:#000}
+.video-wrap.cinematic-video .home-youtube-frame{position:absolute;max-width:none;max-height:none;border:0;background:#000}
+.video-wrap.cinematic-video video{object-fit:cover}
+.video-wrap.cinematic-video .video-sound-controls{z-index:8}
+.video-wrap.cinematic-video .video-controls{display:none!important}
